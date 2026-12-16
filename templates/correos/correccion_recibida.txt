@@ -1,0 +1,10 @@
+Hola {{ solicitud.nombre_responsable }}:
+
+Recibimos la corrección de tu solicitud para "{{ solicitud.nombre_emprendimiento }}".
+
+Datos corregidos:
+{% for c in corregidos %}- {{ c }}
+{% endfor %}
+BioTour revisará nuevamente tu solicitud y te avisará por este medio.
+
+Equipo BioTour

@@ -1,0 +1,114 @@
+{% load static i18n %}<!DOCTYPE html>
+{% get_current_language as IDIOMA_ACTUAL %}
+<html lang="{{ IDIOMA_ACTUAL }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}BioTour{% endblock %} · Biobío</title>
+  <link rel="icon" type="image/png" href="{% static 'img/marca/favicon-32.png' %}">
+  <link rel="apple-touch-icon" href="{% static 'img/marca/icono-180.png' %}">
+  <link rel="stylesheet" href="{% static 'vendor/bootstrap/bootstrap.min.css' %}">
+  <link rel="stylesheet" href="{% static 'css/variables.css' %}">
+  <link rel="stylesheet" href="{% static 'css/biotour.css' %}">
+  <style>
+    .selector-idioma { display: inline-flex; gap: .25rem; align-items: center; background: rgba(255,255,255,.14); border-radius: 10px; padding: .2rem .3rem; }
+    .oculto-visual { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    .selector-idioma button { display: flex; align-items: center; padding: .2rem .3rem; border: 0; border-radius: 7px; background: transparent; cursor: pointer; opacity: .55; transition: opacity .2s; }
+    .selector-idioma button:hover, .selector-idioma button:focus-visible { opacity: .9; }
+    .selector-idioma button.activo { opacity: 1; background: rgba(255,255,255,.95); }
+    .selector-idioma svg { display: block; border-radius: 3px; box-shadow: 0 0 0 1px rgba(0,0,0,.15); }
+  </style>
+  {% block head %}{% endblock %}
+</head>
+<body>
+  {# Un solo menú para todo BioTour: si se cambia aquí, cambiar también frontend/src/components/comunes/Header.jsx #}
+  <header class="bt-header">
+    <nav class="container-fluid px-3 px-lg-4 navbar navbar-expand-xl py-2" aria-label="{% translate 'Menú' %}">
+      <a class="navbar-brand d-flex align-items-center" href="{% url 'portal:inicio' %}"><img src="{% static 'img/marca/logo-horizontal-blanco.png' %}" alt="BioTour · Discover, Travel, Experience" width="161" height="42"></a>
+      <button type="button" class="navbar-toggler bt-toggler" aria-controls="menu-principal" aria-expanded="false" aria-label="{% translate 'Menú' %}"
+              onclick="this.setAttribute('aria-expanded', document.getElementById('menu-principal').classList.toggle('show'))"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="menu-principal">
+      {% block menu %}
+      {% url 'portal:inicio' as u_inicio %}{% url 'emprendimientos:buscar' as u_buscar %}{% url 'emprendimientos:descubrir' as u_descubrir %}{% url 'afiliacion:afiliate' as u_afiliate %}
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item"><a class="nav-link px-2{% if request.path == u_inicio %} activo{% endif %}" href="{{ u_inicio }}">{% translate "Inicio" %}</a></li>
+        <li class="nav-item"><a class="nav-link px-2{% if request.path == u_buscar %} activo{% endif %}" href="{{ u_buscar }}">{% translate "Buscador" %}</a></li>
+        <li class="nav-item"><a class="nav-link px-2{% if request.path == u_descubrir %} activo{% endif %}" href="{{ u_descubrir }}">{% translate "Quiero descubrir" %}</a></li>
+        {% if user.es_viajero %}
+        <li class="nav-item"><a class="nav-link px-2" href="/app/explorar">{% translate "Explorar" %}</a></li>
+        <li class="nav-item"><a class="nav-link px-2" href="/app/mis-reservas">{% translate "Mis reservas" %}</a></li>
+        <li class="nav-item"><a class="nav-link px-2" href="/app/mis-resenas">{% translate "Mis reseñas" %}</a></li>
+        <li class="nav-item"><a class="nav-link px-2" href="/app/perfil">{% translate "Mi perfil" %}</a></li>
+        {% elif user.es_emprendedor %}
+        <li class="nav-item"><a class="nav-link px-2" href="/app/">{% translate "Espacio Emprendedor" %}</a></li>
+        <li class="nav-item"><a class="nav-link px-2" href="{% url 'membresias:mi_membresia' %}">Mi membresía</a></li>
+        {% elif user.es_administrador %}
+        <li class="nav-item"><a class="nav-link px-2" href="/panel/">Panel BioTour</a></li>
+        {% else %}
+        <li class="nav-item"><a class="nav-link px-2{% if request.path == u_afiliate %} activo{% endif %}" href="{{ u_afiliate }}">{% translate "Afíliate" %}</a></li>
+        {% endif %}
+      </ul>
+      <ul class="navbar-nav align-items-xl-center gap-xl-2 me-xl-2">
+        {% if user.is_authenticated %}
+        <li class="nav-item"><span class="nav-link px-2">{{ user.nombre }}</span></li>
+        <li class="nav-item">
+          <form method="post" action="{% url 'cuentas:logout' %}" class="en-linea">{% csrf_token %}
+            <button type="submit" class="btn btn-sm btn-outline-light">{% translate "Salir" %}</button>
+          </form>
+        </li>
+        {% else %}
+        <li class="nav-item"><a class="nav-link px-2" href="{% url 'cuentas:login' %}{% if request.resolver_match.app_name != 'cuentas' %}?next={{ request.get_full_path|urlencode }}{% endif %}">{% translate "Iniciar sesión" %}</a></li>
+        {% endif %}
+      </ul>
+      {% endblock %}
+      <form action="{% url 'set_language' %}" method="post" class="en-linea selector-idioma" aria-label="{% translate 'Idioma' %}">{% csrf_token %}
+        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+        {% get_available_languages as IDIOMAS %}{% get_language_info_list for IDIOMAS as INFO_IDIOMAS %}
+        {% for idioma in INFO_IDIOMAS %}
+          <button type="submit" name="language" value="{{ idioma.code }}" class="bandera-{{ idioma.code }}{% if idioma.code == IDIOMA_ACTUAL %} activo{% endif %}" title="{{ idioma.name_local|capfirst }}" aria-label="{{ idioma.name_local|capfirst }}"{% if idioma.code == IDIOMA_ACTUAL %} aria-current="true"{% endif %}>
+            {% if idioma.code == 'es' %}<svg viewBox="0 0 30 20" width="26" height="17" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><rect y="10" width="30" height="10" fill="#d52b1e"/><rect width="10" height="10" fill="#0039a6"/><polygon points="5,2.2 5.9,4.8 8.6,4.8 6.4,6.4 7.2,9 5,7.4 2.8,9 3.6,6.4 1.4,4.8 4.1,4.8" fill="#fff"/></svg>
+            {% elif idioma.code == 'en' %}<svg viewBox="0 0 30 20" width="26" height="17" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><rect y="0" width="30" height="1.54" fill="#b22234"/><rect y="3.08" width="30" height="1.54" fill="#b22234"/><rect y="6.15" width="30" height="1.54" fill="#b22234"/><rect y="9.23" width="30" height="1.54" fill="#b22234"/><rect y="12.31" width="30" height="1.54" fill="#b22234"/><rect y="15.38" width="30" height="1.54" fill="#b22234"/><rect y="18.46" width="30" height="1.54" fill="#b22234"/><rect width="13" height="10.8" fill="#3c3b6e"/><g fill="#fff"><circle cx="2" cy="2" r=".6"/><circle cx="5" cy="2" r=".6"/><circle cx="8" cy="2" r=".6"/><circle cx="11" cy="2" r=".6"/><circle cx="3.5" cy="4.2" r=".6"/><circle cx="6.5" cy="4.2" r=".6"/><circle cx="9.5" cy="4.2" r=".6"/><circle cx="2" cy="6.4" r=".6"/><circle cx="5" cy="6.4" r=".6"/><circle cx="8" cy="6.4" r=".6"/><circle cx="11" cy="6.4" r=".6"/><circle cx="3.5" cy="8.6" r=".6"/><circle cx="6.5" cy="8.6" r=".6"/><circle cx="9.5" cy="8.6" r=".6"/></g></svg>
+            {% elif idioma.code == 'pt' %}<svg viewBox="0 0 30 20" width="26" height="17" aria-hidden="true"><rect width="30" height="20" fill="#009c3b"/><polygon points="15,2.5 27,10 15,17.5 3,10" fill="#ffdf00"/><circle cx="15" cy="10" r="4.6" fill="#002776"/><path d="M10.6 9.2 Q15 7.6 19.4 10.4" stroke="#fff" stroke-width=".8" fill="none"/></svg>
+            {% else %}{{ idioma.code|upper }}{% endif %}
+          </button>
+        {% endfor %}
+      </form>
+      </div>
+    </nav>
+  </header>
+
+  {% if messages %}
+  <div class="mensajes">
+    {% for m in messages %}<div class="mensaje {{ m.tags }}">{{ m }}</div>{% endfor %}
+  </div>
+  {% endif %}
+
+  {% block portada %}{% endblock %}
+  <main class="contenido">{% block contenido %}{% endblock %}</main>
+
+  <footer class="pie">
+    <div class="pie-columnas">
+      <div>
+        <img src="{% static 'img/marca/logo-vertical-blanco.png' %}" alt="BioTour" width="100" height="74" loading="lazy">
+        <p>{% translate "BioTour · Turismo rural y de naturaleza en la Provincia del Biobío" %}</p>
+      </div>
+      <div>
+        <h4>{% translate "Para viajeros" %}</h4>
+        <a href="{% url 'emprendimientos:buscar' %}">{% translate "Explorar" %}</a>
+        <a href="{% url 'emprendimientos:descubrir' %}">{% translate "Quiero descubrir" %}</a>
+      </div>
+      <div>
+        <h4>{% translate "Para emprendedores" %}</h4>
+        <a href="{% url 'afiliacion:afiliate' %}">{% translate "Afíliate" %}</a>
+        <a href="{% url 'cuentas:login' %}{% if request.resolver_match.app_name != 'cuentas' %}?next={{ request.get_full_path|urlencode }}{% endif %}">{% translate "Iniciar sesión" %}</a>
+      </div>
+      <div>
+        <h4>{% translate "Contacto" %}</h4>
+        <a href="mailto:contacto@biotour.cl">contacto@biotour.cl</a>
+      </div>
+    </div>
+    <div class="pie-copia">© {% now "Y" %} BioTour · Discover · Travel · Experience</div>
+  </footer>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

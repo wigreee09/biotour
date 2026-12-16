@@ -1,0 +1,150 @@
+{% extends 'base.html' %}
+{% load static i18n biotour %}
+{% block titulo %}{{ e.nombre }}{% endblock %}
+{% block head %}
+<style>
+  .ficha { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 3.125rem; align-items: start; }
+  .encabezado-ficha { margin-bottom: 1.25rem; }
+  .encabezado-ficha h1 { margin-top: .35rem; font-size: 2.25rem; }
+  .galeria { display: grid; grid-template-columns: 2fr 1fr; grid-auto-rows: 220px; gap: .875rem; margin-top: 1.25rem; }
+  .galeria-principal, .galeria-miniatura { position: relative; overflow: hidden; border-radius: 22px; background: var(--cielo); }
+  .galeria-principal { grid-row: span 2; }
+  .galeria img, .galeria video { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+  .sin-foto { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .referencial {
+    position: absolute; left: .875rem; bottom: .875rem; padding: .22rem .65rem; border-radius: 999px;
+    background: rgba(47, 69, 25, .86); color: #fff; font-size: .75rem; font-weight: 700;
+  }
+  .etiqueta { display: inline-block; padding: .15rem .65rem; border-radius: 999px; font-size: .82rem; background: #e6e9c6; color: #4a5214; margin: 0 .3rem .3rem 0; }
+  .etiqueta.formal { background: var(--bt-verde-suave); color: var(--azul); }
+  .etiqueta.informal { background: #f4ecd6; color: #7a5a12; }
+  .boton.whatsapp { background: var(--bt-verde-nativo); color: #fff; }
+  .tramos { padding-left: 1.2rem; }
+  .modalidades { list-style: none; margin: 0 0 1rem; padding: 0; }
+  .modalidades li { display: flex; justify-content: space-between; align-items: center; gap: .75rem; padding: .7rem 0; border-bottom: 1px solid var(--linea); }
+  .modalidades .boton { margin: 0; }
+  .resenas { display: grid; gap: 1rem; }
+  .resena { border: 1px solid var(--linea); border-radius: 18px; background: #fff; padding: 1.25rem; }
+  .resena-cabecera { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; }
+  .estrellas { color: var(--naranjo); letter-spacing: 1px; white-space: nowrap; }
+  .reserva-lateral { position: sticky; top: 100px; }
+  @media (max-width: 900px) {
+    .ficha { grid-template-columns: 1fr; gap: 1.5rem; }
+    .reserva-lateral { position: static; }
+  }
+  @media (max-width: 390px) {
+    .galeria { grid-template-columns: 1fr; grid-auto-rows: 210px; }
+    .galeria-principal { grid-row: auto; }
+    .galeria-miniatura { display: none; }
+  }
+</style>
+{% endblock %}
+{% block contenido %}
+<p><a href="{% url 'emprendimientos:buscar' %}">← {% translate "Volver a explorar" %}</a></p>
+<div class="ficha">
+  <article>
+    <header class="encabezado-ficha">
+      <h1>{{ e.nombre }}</h1>
+      <p class="nota">{{ e.comuna }}{% if e.sector %} · {{ e.sector }}{% endif %} · {{ e.categoria }}</p>
+      <p>
+        {% if e.es_formal %}<span class="etiqueta formal">{% translate "Reserva en línea" %}</span>{% else %}<span class="etiqueta informal">{% translate "Contacto por WhatsApp" %}</span>{% endif %}
+        {% if e.calificacion_promedio %}<span class="etiqueta">★ {{ e.calificacion_promedio|floatformat:1 }} ({% blocktranslate count total=e.total_resenas %}{{ total }} reseña{% plural %}{{ total }} reseñas{% endblocktranslate %})</span>{% endif %}
+      </p>
+    </header>
+
+    <div class="galeria">
+      {% for f in fotos %}
+        {% if forloop.first %}
+          <div class="galeria-principal">
+            <img src="{{ f.url_publica }}" alt="{% blocktranslate with nombre=e.nombre %}Foto de {{ nombre }}{% endblocktranslate %}" loading="eager">
+          </div>
+        {% elif forloop.counter0 < 3 %}
+          <div class="galeria-miniatura">
+            <img src="{{ f.url_publica }}" alt="{% blocktranslate with nombre=e.nombre %}Foto de {{ nombre }}{% endblocktranslate %}" loading="lazy">
+          </div>
+        {% endif %}
+      {% empty %}
+        <div class="galeria-principal">
+          <img class="sin-foto" src="{% static 'img/portal/foto-' %}{{ e.pk|stringformat:"d"|slice:"-1:" }}.jpg"
+               alt="{% translate 'Paisaje representativo de' %} {{ e.nombre }}">
+          <span class="referencial">{% translate "Imagen referencial" %}</span>
+          <span class="oculto-visual">{% translate "Pronto agregaremos fotos de este lugar" %}</span>
+        </div>
+      {% endfor %}
+      {% for v in videos %}
+        {% if forloop.first and not fotos %}
+          <div class="galeria-miniatura">
+            <video src="{{ v.url_publica }}" controls preload="metadata" aria-label="{% translate 'Video del emprendimiento' %}"></video>
+          </div>
+        {% elif forloop.counter0 < 2 %}
+          <div class="galeria-miniatura">
+            <video src="{{ v.url_publica }}" controls preload="metadata" aria-label="{% translate 'Video del emprendimiento' %}"></video>
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+
+    <h2>{% translate "Sobre este lugar" %}</h2>
+    <p>{{ e.descripcion|linebreaksbr }}</p>
+
+    {% if intereses %}
+      <h2>{% translate "Ideal para" %}</h2>
+      <p>{% for i in intereses %}<span class="etiqueta">{{ i }}</span>{% endfor %}</p>
+    {% endif %}
+
+    {% if resenas %}
+      <h2>{% translate "Opiniones de viajeros" %}</h2>
+      <div class="resenas">
+        {% for r in resenas %}
+          <article class="resena">
+            <div class="resena-cabecera">
+              <strong>{{ r.nombre_viajero }}</strong>
+              <span class="estrellas" aria-label="{% blocktranslate with calificacion=r.calificacion %}{{ calificacion }} de 5 estrellas{% endblocktranslate %}">
+                {% if r.calificacion == 1 %}★☆☆☆☆
+                {% elif r.calificacion == 2 %}★★☆☆☆
+                {% elif r.calificacion == 3 %}★★★☆☆
+                {% elif r.calificacion == 4 %}★★★★☆
+                {% else %}★★★★★{% endif %}
+              </span>
+            </div>
+            {% if r.comentario %}<p>{{ r.comentario|linebreaksbr }}</p>{% endif %}
+          </article>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </article>
+
+  <aside class="tarjeta reserva-lateral">
+    {% if e.es_formal %}
+      <h2>{% translate "Reserva" %}</h2>
+      {% if enlace_reserva %}
+        <a class="boton" href="{{ enlace_reserva }}">{% translate "Ver disponibilidad y reservar" %}</a>
+      {% elif modalidades %}
+        <ul class="modalidades">
+          {% for m in modalidades %}
+            <li>
+              <div><strong>{{ m.nombre }}</strong><br><span class="nota">{{ m.precio|clp }} · {{ m.get_tipo_precio_display }}</span></div>
+              <a class="boton" href="/app/emprendimientos/{{ e.pk }}?modalidad={{ m.pk }}" aria-label="{% translate 'Reservar' %}: {{ m.nombre }}">{% translate "Reservar" %}</a>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="nota">{% translate "Las reservas se gestionan en el módulo de Reservas de BioTour." %}</p>
+      {% endif %}
+      {% if politica %}
+        <h3>{% blocktranslate %}Política de cancelación: {{ politica }}{% endblocktranslate %}</h3>
+        <ul class="tramos">
+          {% for t in tramos %}
+            <li>{% if t.horas_antes %}{% blocktranslate with horas=t.horas_antes %}Con {{ horas }} horas o más de anticipación{% endblocktranslate %}{% else %}{% translate "Con menos anticipación" %}{% endif %}: {% blocktranslate with porcentaje=t.porcentaje_reembolso %}{{ porcentaje }} % de reembolso{% endblocktranslate %}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    {% else %}
+      <h2>{% translate "Contacto" %}</h2>
+      <p>{% translate "Escríbele directamente al emprendedor para consultar disponibilidad." %}</p>
+      {% if enlace_whatsapp %}<a class="boton whatsapp" href="{{ enlace_whatsapp }}" target="_blank" rel="noopener">{% translate "Escribir por WhatsApp" %}</a>{% endif %}
+      <p class="nota">{% translate "Este emprendimiento aún no ofrece reservas ni pago en línea." %}</p>
+    {% endif %}
+  </aside>
+</div>
+{% endblock %}

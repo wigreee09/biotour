@@ -1,0 +1,39 @@
+{% extends 'panel/base_panel.html' %}
+{% block titulo %}Reseñas por revisar{% endblock %}
+{% block panel %}
+<h1>Reseñas por revisar</h1>
+<p>{{ pendientes }} reseña{{ pendientes|pluralize }} pendiente{{ pendientes|pluralize }}. Solo las reseñas publicadas cuentan para la calificación pública.</p>
+
+<form method="get" class="filtros">
+  <label for="f-estado">Estado</label>
+  <select id="f-estado" name="estado" onchange="this.form.submit()" style="width:auto">
+    {% for valor, nombre in estados %}<option value="{{ valor }}" {% if estado == valor %}selected{% endif %}>{{ nombre }}</option>{% endfor %}
+  </select>
+  <noscript><button class="boton" type="submit">Ver</button></noscript>
+</form>
+
+{% for r in resenas %}
+  <article class="tarjeta">
+    <p><strong>{{ r.emprendimiento.nombre }}</strong> · {{ r.calificacion }} ★ · {{ r.nombre_viajero }} · <span class="nota">{{ r.fecha_recepcion|date:"d-m-Y H:i" }}</span></p>
+    <p>{{ r.comentario|default:"(Sin comentario)"|linebreaksbr }}</p>
+    {% if r.estado == 'PENDIENTE' %}
+      <div class="acciones">
+        <form method="post" action="{% url 'calidad:moderar' r.pk %}">
+          {% csrf_token %}<input type="hidden" name="accion" value="publicar">
+          <button class="boton" type="submit">Publicar</button>
+        </form>
+        <form method="post" action="{% url 'calidad:moderar' r.pk %}">
+          {% csrf_token %}<input type="hidden" name="accion" value="rechazar">
+          <label for="motivo-{{ r.pk }}">Motivo del rechazo</label>
+          <input id="motivo-{{ r.pk }}" name="motivo" required minlength="5" placeholder="Ej.: lenguaje ofensivo, datos personales">
+          <button class="boton peligro" type="submit">Rechazar</button>
+        </form>
+      </div>
+    {% else %}
+      <p class="nota">{{ r.get_estado_display }}{% if r.admin_moderador %} por {{ r.admin_moderador.nombre }}{% endif %}{% if r.motivo_rechazo %} · Motivo: {{ r.motivo_rechazo }}{% endif %}</p>
+    {% endif %}
+  </article>
+{% empty %}
+  <p>No hay reseñas en este estado.</p>
+{% endfor %}
+{% endblock %}

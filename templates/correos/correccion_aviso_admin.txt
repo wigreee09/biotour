@@ -1,0 +1,7 @@
+La solicitud de "{{ solicitud.nombre_emprendimiento }}" ({{ solicitud.nombre_responsable }}) fue corregida y está lista para revisar.
+
+Datos corregidos:
+{% for c in corregidos %}- {{ c }}
+{% endfor %}
+Revisar en el panel:
+{{ enlace_panel }}

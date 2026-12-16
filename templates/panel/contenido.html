@@ -1,0 +1,72 @@
+{% extends 'panel/base_panel.html' %}
+{% block titulo %}Contenido del portal{% endblock %}
+{% block panel %}
+<h1>Contenido del portal</h1>
+<p class="nota">Las fotos y videos se guardan en el almacenamiento en la nube. Usa solo material real entregado por BioTour.</p>
+
+<div class="acciones">
+  <form method="post" enctype="multipart/form-data" class="tarjeta">
+    {% csrf_token %}<input type="hidden" name="formulario" value="contenido">
+    <h2>Subir foto o video de portada</h2>
+    {% for campo in form_contenido %}
+      <label for="{{ campo.id_for_label }}">{{ campo.label }}</label>{{ campo }}
+      {% for e in campo.errors %}<div class="mensaje error">{{ e }}</div>{% endfor %}
+    {% endfor %}
+    <p class="nota">Fotos: JPG, PNG o WEBP hasta 5 MB. Videos: MP4 o WEBM hasta 50 MB.</p>
+    <button class="boton" type="submit">Subir</button>
+  </form>
+
+  <form method="post" class="tarjeta">
+    {% csrf_token %}<input type="hidden" name="formulario" value="evento">
+    <h2>Nuevo evento</h2>
+    {% for campo in form_evento %}
+      {% if campo.name == 'publicado' %}<label style="font-weight:400">{{ campo }} {{ campo.label }}</label>
+      {% else %}<label for="{{ campo.id_for_label }}">{{ campo.label }}</label>{{ campo }}{% endif %}
+      {% for e in campo.errors %}<div class="mensaje error">{{ e }}</div>{% endfor %}
+    {% endfor %}
+    <button class="boton" type="submit">Guardar evento</button>
+  </form>
+</div>
+
+<h2>Archivos de la portada</h2>
+<table class="tabla">
+  <thead><tr><th>Sección</th><th>Tipo</th><th>Título</th><th>Orden</th><th>Estado</th><th></th></tr></thead>
+  <tbody>
+  {% for c in contenidos %}
+    <tr>
+      <td>{{ c.get_seccion_display }}</td><td>{{ c.get_tipo_display }}</td><td>{{ c.titulo|default:"—" }}</td><td>{{ c.orden }}</td>
+      <td>{% if c.activo %}Visible{% else %}Oculto{% endif %}</td>
+      <td><form method="post" action="{% url 'contenido:alternar_contenido' c.pk %}">{% csrf_token %}<button class="boton secundario" type="submit">{% if c.activo %}Ocultar{% else %}Mostrar{% endif %}</button></form></td>
+    </tr>
+  {% empty %}<tr><td colspan="6">Aún no hay archivos en la portada.</td></tr>{% endfor %}
+  </tbody>
+</table>
+
+<h2>Eventos</h2>
+<table class="tabla">
+  <thead><tr><th>Evento</th><th>Comuna</th><th>Fechas</th><th>Estado</th><th></th></tr></thead>
+  <tbody>
+  {% for ev in eventos %}
+    <tr>
+      <td>{{ ev.titulo }}</td><td>{{ ev.comuna }}</td>
+      <td>{{ ev.fecha_inicio|date:"d-m-Y" }}{% if ev.fecha_fin %} al {{ ev.fecha_fin|date:"d-m-Y" }}{% endif %}</td>
+      <td>{% if ev.publicado %}Publicado{% else %}Borrador{% endif %}</td>
+      <td><form method="post" action="{% url 'contenido:alternar_evento' ev.pk %}">{% csrf_token %}<button class="boton secundario" type="submit">{% if ev.publicado %}Despublicar{% else %}Publicar{% endif %}</button></form></td>
+    </tr>
+  {% empty %}<tr><td colspan="5">Aún no hay eventos.</td></tr>{% endfor %}
+  </tbody>
+</table>
+
+<h2>Emprendimientos destacados en la portada</h2>
+<table class="tabla">
+  <thead><tr><th>Emprendimiento</th><th>Comuna</th><th>Destacado</th><th></th></tr></thead>
+  <tbody>
+  {% for e in emprendimientos %}
+    <tr>
+      <td>{{ e.nombre }}</td><td>{{ e.comuna }}</td><td>{% if e.destacado %}Sí{% else %}No{% endif %}</td>
+      <td><form method="post" action="{% url 'contenido:alternar_destacado' e.pk %}">{% csrf_token %}<button class="boton secundario" type="submit">{% if e.destacado %}Quitar{% else %}Destacar{% endif %}</button></form></td>
+    </tr>
+  {% empty %}<tr><td colspan="4">No hay emprendimientos publicados.</td></tr>{% endfor %}
+  </tbody>
+</table>
+{% endblock %}

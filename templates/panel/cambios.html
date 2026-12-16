@@ -1,0 +1,81 @@
+{% extends 'panel/base_panel.html' %}
+{% block titulo %}Cambios propuestos{% endblock %}
+{% block panel %}
+<h1>Cambios propuestos</h1>
+<p>Los prestadores proponen estos cambios desde su Espacio Emprendedor. Al aprobarlos se aplican solos.</p>
+
+<form method="get" class="filtros">
+  <label for="f-estado">Estado</label>
+  <select id="f-estado" name="estado" onchange="this.form.submit()" style="width:auto">
+    {% for valor, nombre in estados %}<option value="{{ valor }}" {% if estado == valor %}selected{% endif %}>{{ nombre }}</option>{% endfor %}
+  </select>
+  <noscript><button class="boton" type="submit">Ver</button></noscript>
+</form>
+
+{% for s in cambios %}
+  <article class="tarjeta">
+    <p><strong>{{ s.emprendimiento.nombre|default:s.emprendedor.nombre }}</strong> · {{ s.get_tipo_display }} · <span class="nota">{{ s.creado_en|date:"d-m-Y H:i" }}</span></p>
+    {% if s.tipo == 'DATOS_BANCARIOS' %}<p class="nota">Por privacidad, BioTour no ve los datos de la cuenta: solo qué campos cambian.</p>{% endif %}
+    {% if s.filas %}
+      <div class="tabla-contenedor"><table class="tabla">
+        <thead><tr><th>Dato</th><th>Actual</th><th>Propuesto</th></tr></thead>
+        <tbody>{% for campo, actual, nuevo in s.filas %}<tr><td>{{ campo }}</td><td>{{ actual }}</td><td>{{ nuevo }}</td></tr>{% endfor %}</tbody>
+      </table></div>
+    {% endif %}
+    {% if s.foto %}<p><img src="{{ s.foto }}" alt="Fotografía de la propuesta" style="max-width:320px;border-radius:12px"></p>{% endif %}
+    {% if s.comentario_emprendedor %}<p>Comentario del prestador: {{ s.comentario_emprendedor }}</p>{% endif %}
+    {% if s.estado == 'PENDIENTE' %}
+      <div class="acciones">
+        <form method="post" action="{% url 'panel:cambio_resolver' s.pk %}">
+          {% csrf_token %}<input type="hidden" name="accion" value="aprobar">
+          {% if s.pide_precio %}<label for="precio-{{ s.pk }}">Precio mensual acordado (CLP)</label>
+          <input id="precio-{{ s.pk }}" name="precio" type="number" min="1" required>{% endif %}
+          <button class="boton" type="submit">Aprobar</button>
+        </form>
+        <form method="post" action="{% url 'panel:cambio_resolver' s.pk %}">
+          {% csrf_token %}<input type="hidden" name="accion" value="rechazar">
+          <label for="motivo-{{ s.pk }}">Motivo del rechazo</label>
+          <input id="motivo-{{ s.pk }}" name="motivo" required minlength="5">
+          <button class="boton peligro" type="submit">Rechazar</button>
+        </form>
+      </div>
+    {% else %}
+      <p class="nota">{{ s.get_estado_display }}{% if s.revisado_por %} por {{ s.revisado_por.nombre }}{% endif %}{% if s.comentario_admin %} · {{ s.comentario_admin }}{% endif %}</p>
+    {% endif %}
+  </article>
+{% empty %}
+  <p>No hay cambios en este estado.</p>
+{% endfor %}
+
+<h2>Respuestas de prestadores por revisar</h2>
+{% for e in respuestas %}
+  <article class="tarjeta">
+    <p><strong>{{ e.emprendimiento.nombre }}</strong> · {{ e.calificacion_general }} ★</p>
+    <p class="nota">Reseña: {{ e.comentario|default:"(Sin comentario)" }}</p>
+    <p>Respuesta: {{ e.respuesta_prestador|linebreaksbr }}</p>
+    <form method="post" action="{% url 'panel:respuesta_resolver' e.pk %}">{% csrf_token %}
+      <button class="boton" type="submit" name="accion" value="publicar">Publicar respuesta</button>
+      <button class="boton peligro" type="submit" name="accion" value="rechazar">Rechazar</button>
+    </form>
+  </article>
+{% empty %}<p>No hay respuestas por revisar.</p>{% endfor %}
+
+<h2>Reseñas que un prestador pidió revisar</h2>
+{% for e in revisiones %}
+  <article class="tarjeta">
+    <p><strong>{{ e.emprendimiento.nombre }}</strong> · {{ e.calificacion_general }} ★</p>
+    <p>{{ e.comentario|default:"(Sin comentario)"|linebreaksbr }}</p>
+    <p class="nota">Motivo del prestador: {{ e.motivo_revision }}</p>
+    <div class="acciones">
+      <form method="post" action="{% url 'panel:revision_resolver' e.pk %}">{% csrf_token %}
+        <button class="boton" type="submit" name="accion" value="mantener">Mantener publicada</button>
+      </form>
+      <form method="post" action="{% url 'panel:revision_resolver' e.pk %}">{% csrf_token %}
+        <label for="retiro-{{ e.pk }}">Motivo del retiro</label>
+        <input id="retiro-{{ e.pk }}" name="motivo" required minlength="5">
+        <button class="boton peligro" type="submit" name="accion" value="retirar">Retirar reseña</button>
+      </form>
+    </div>
+  </article>
+{% empty %}<p>No hay revisiones pendientes.</p>{% endfor %}
+{% endblock %}

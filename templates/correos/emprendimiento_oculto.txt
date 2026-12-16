@@ -1,0 +1,10 @@
+Hola {{ e.emprendedor.nombre }}:
+
+Tu emprendimiento "{{ e.nombre }}" quedó oculto en el portal de BioTour.
+
+Motivo: {{ motivo }}
+
+Tu cuenta y tus datos se conservan. Cuando se resuelva el motivo, BioTour volverá a publicarlo.
+Si tienes dudas, responde este correo.
+
+Equipo BioTour

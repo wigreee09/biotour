@@ -1,0 +1,52 @@
+{% extends 'panel/base_panel.html' %}
+{% load biotour %}
+{% block titulo %}Membresías e ingresos{% endblock %}
+{% block panel %}
+<style>
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin: 1.25rem 0; }
+  .kpi { background: #fff; border: 1px solid var(--linea); border-radius: 18px; padding: 1.25rem; box-shadow: 0 8px 24px rgba(47, 69, 25, .05); }
+  .kpi .valor { font-size: 1.8rem; font-weight: 700; color: var(--bosque); overflow-wrap: anywhere; }
+  .kpi .rotulo { color: var(--suave); }
+  .tabla-contenedor { margin-bottom: 1rem; }
+  .resumen-estados { display: flex; flex-wrap: wrap; gap: .65rem; padding: 0; list-style: none; }
+  .resumen-estados li { display: flex; align-items: center; gap: .55rem; padding: .65rem .8rem; border: 1px solid var(--linea); border-radius: 12px; }
+  @media (max-width: 540px) { .kpis { grid-template-columns: 1fr; } }
+</style>
+<h1>Membresías e ingresos</h1>
+<p class="nota">Ingresos de BioTour por membresías. Las ventas y reservas de cada emprendedor son privadas y no se muestran aquí.</p>
+
+<div class="kpis">
+  <div class="kpi"><div class="valor">{{ ingresos_mes|clp }}</div><div class="rotulo">Ingresos de este mes</div></div>
+  <div class="kpi"><div class="valor">{{ ingreso_mensual_recurrente|clp }}</div><div class="rotulo">Ingreso mensual recurrente</div></div>
+  <div class="kpi"><div class="valor">{{ ingresos_total|clp }}</div><div class="rotulo">Ingresos acumulados</div></div>
+</div>
+
+<div class="bloques acciones">
+  <section class="tarjeta">
+    <h2>Suscripciones por estado</h2>
+    <ul class="resumen-estados">
+      {% for nombre, total in por_estado %}
+        <li><span class="etiqueta {% if nombre == 'En prueba gratis' %}estado-prueba{% elif nombre == 'Activa' %}estado-activa{% elif nombre == 'Vencida (pago pendiente)' %}estado-vencida{% endif %}">{{ nombre }}</span><strong>{{ total }}</strong></li>
+      {% endfor %}
+    </ul>
+  </section>
+  <section class="tarjeta">
+    <h2>Pruebas que terminan en 7 días</h2>
+    <ul>{% for s in por_vencer %}<li>{{ s.emprendimiento.nombre }} · {{ s.plan }} · {{ s.fecha_fin_prueba|date:"d-m-Y" }}</li>{% empty %}<li class="nota">Ninguna.</li>{% endfor %}</ul>
+    <h2>Con pago pendiente</h2>
+    <ul>{% for s in vencidas %}<li>{{ s.emprendimiento.nombre }} · {{ s.plan }} · <a href="{% url 'gestion:detalle' s.emprendimiento.pk %}">Gestionar</a></li>{% empty %}<li class="nota">Ninguna.</li>{% endfor %}</ul>
+  </section>
+</div>
+
+<h2>Últimos pagos</h2>
+<div class="tabla-contenedor">
+<table class="tabla">
+  <thead><tr><th>Fecha</th><th>Emprendimiento</th><th>Plan</th><th>Monto</th><th>Pasarela</th><th>Estado</th></tr></thead>
+  <tbody>
+  {% for p in pagos %}
+    <tr><td>{{ p.fecha_pago|date:"d-m-Y H:i" }}</td><td>{{ p.suscripcion.emprendimiento.nombre }}</td><td>{{ p.plan }}</td><td>{{ p.monto|clp }}</td><td>{{ p.pasarela }}</td><td><span class="etiqueta {% if p.estado == 'APROBADO' %}estado-aprobado{% elif p.estado == 'RECHAZADO' %}estado-rechazado{% else %}estado-pendiente-pago{% endif %}">{{ p.get_estado_display }}</span>{% if p.en_revision %} <span class="etiqueta estado-vencida">En revisión</span>{% endif %}</td></tr>
+  {% empty %}<tr><td colspan="6">Aún no hay pagos.</td></tr>{% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock %}

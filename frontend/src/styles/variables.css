@@ -1,0 +1,31 @@
+/* Guía de estilo BioTour: colores tomados del Instagram oficial (@biotourchile.cl). */
+:root {
+  --bt-verde-marca: #818a0a;     /* verde oliva del logo: fondos y acentos (no para texto chico) */
+  --bt-luz-amanecer: #faf8e6;    /* fondo crema */
+  --bt-verde-bosque: #5c6309;    /* menú, botones: oliva oscuro, contraste AA con blanco */
+  --bt-verde-pastizal: #b5ba6a;  /* bordes */
+  --bt-verde-suave: #eef0cf;
+  --bt-verde-nativo: #2e7d32;    /* éxito */
+  --bt-naranjo-amanecer: #f7d75a; /* acción principal: amarillo sol de las publicaciones */
+  --bt-terracota: #2f4519;       /* títulos: verde bosque oscuro de las publicaciones */
+  --bt-foco: #2f4519;            /* contorno de foco sobre fondos claros */
+
+  /* Calificaciones */
+  --bt-estrella: #e0a92e;
+  --bt-excelente: #3f7f55;
+  --bt-muy-bueno: #6e9650;
+  --bt-bueno: #b39440;
+  --bt-regular: #c9843f;
+  --bt-deficiente: #b0544c;
+
+  --bt-fuente-titulos: "Oswald", "Arial Narrow", sans-serif;
+  --bt-fuente-cuerpo: "Quicksand", system-ui, sans-serif;
+
+  /* Bootstrap */
+  --bs-body-bg: var(--bt-luz-amanecer);
+  --bs-body-font-family: var(--bt-fuente-cuerpo);
+  --bs-primary: var(--bt-verde-bosque);
+  --bs-primary-rgb: 92, 99, 9;
+  --bs-link-color: var(--bt-verde-bosque);
+  --bs-link-color-rgb: 92, 99, 9;
+}

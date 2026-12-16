@@ -1,0 +1,11 @@
+Alerta de calidad en BioTour
+
+El emprendimiento "{{ e.nombre }}" tiene una calificación promedio de {{ s.calificacion_detectada }} ({{ e.total_resenas }} reseñas publicadas), bajo el mínimo de {{ umbral }}.
+
+Se abrió un seguimiento de calidad con plazo hasta el {{ s.fecha_limite|date:"d-m-Y" }} para mejorar.
+Durante ese plazo, BioTour acompañará al emprendedor. Si la calificación no mejora, el emprendimiento podría darse de baja.
+
+Seguimiento en el panel:
+{{ enlace_panel }}
+
+Equipo BioTour

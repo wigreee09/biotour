@@ -1,0 +1,22 @@
+# Configuración privada (contraseñas y claves)
+.env
+
+# Entorno virtual de Python
+venv/
+.venv/
+
+# Archivos generados
+__pycache__/
+*.pyc
+node_modules/
+.pytest_cache/
+staticfiles/
+media/
+logs/*.log
+.coverage
+htmlcov/
+
+# Sistema y editores
+.DS_Store
+Thumbs.db
+.idea/

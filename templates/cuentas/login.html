@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block titulo %}{% translate "Iniciar sesión" %}{% endblock %}
+{% block head %}
+<style>
+  .cuenta-card { max-width: 500px; margin: 3rem auto; padding: 2.25rem 2.5rem; border-radius: 24px; box-shadow: var(--sombra); }
+  .cuenta-card h1 { font-size: 2rem; margin-bottom: 1.5rem; }
+  .cuenta-card form { display: flex; flex-direction: column; }
+  .cuenta-card form .boton { align-self: flex-start; min-width: 150px; }
+  .cuenta-alternativa { margin: 1.5rem 0 0; padding-top: 1rem; border-top: 1px solid var(--linea); }
+  @media (max-width: 540px) { .cuenta-card { margin: 1rem auto; padding: 1.4rem; } }
+</style>
+{% endblock %}
+{% block contenido %}
+<section class="tarjeta cuenta-card">
+  <h1>{% translate "Iniciar sesión" %}</h1>
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {% for e in form.non_field_errors %}<div class="mensaje error">{{ e }}</div>{% endfor %}
+    <label for="id_username">{% translate "Correo" %}</label>
+    <input type="email" name="username" id="id_username" autocomplete="email" required value="{{ form.username.value|default:'' }}">
+    <label for="id_password">{% translate "Contraseña" %}</label>
+    <input type="password" name="password" id="id_password" autocomplete="current-password" required>
+    <input type="hidden" name="next" value="{{ next }}">
+    <button type="submit" class="boton">{% translate "Ingresar" %}</button>
+  </form>
+  <p class="cuenta-alternativa">{% translate "¿Aún no tienes cuenta?" %} <a href="{% url 'cuentas:registro' %}">{% translate "Regístrate como viajero" %}</a></p>
+</section>
+{% endblock %}

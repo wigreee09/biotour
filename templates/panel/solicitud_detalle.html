@@ -1,0 +1,66 @@
+{% extends 'panel/base_panel.html' %}
+{% block titulo %}Solicitud de {{ solicitud.nombre_emprendimiento }}{% endblock %}
+{% block panel %}
+<p><a href="{% url 'panel:solicitudes' %}">← Volver a solicitudes</a></p>
+<h1>{{ solicitud.nombre_emprendimiento }}</h1>
+<p>
+  <span class="etiqueta estado-{{ solicitud.estado|lower }}">{{ solicitud.get_estado_display }}</span>
+  <span class="etiqueta {% if puede_formal %}formal{% else %}informal{% endif %}">{{ solicitud.get_situacion_tributaria_display }}</span>
+</p>
+
+<div class="tarjeta">
+  <dl class="datos">
+    <dt>Responsable</dt><dd>{{ solicitud.nombre_responsable }} ({{ solicitud.get_tipo_persona_display }})</dd>
+    <dt>RUT</dt><dd>{{ solicitud.rut_solicitante }}</dd>
+    <dt>Correo</dt><dd>{{ solicitud.email_contacto }}</dd>
+    <dt>Teléfono</dt><dd>{{ solicitud.telefono_privado }}</dd>
+    <dt>WhatsApp</dt><dd>{{ solicitud.whatsapp|default:"No indicado" }}</dd>
+    <dt>Comuna y categoría</dt><dd>{{ solicitud.comuna }} · {{ solicitud.categoria }}</dd>
+    <dt>Dirección</dt><dd>{{ solicitud.direccion_exacta }}</dd>
+    <dt>Registro Sernatur</dt><dd>{{ solicitud.registro_sernatur|default:"No indicado" }}</dd>
+    <dt>Plan elegido</dt><dd>{{ solicitud.plan }}{% if solicitud.plan.precio_mensual %} · ${{ solicitud.plan.precio_mensual }} mensual{% else %} · a convenir{% endif %} · {{ solicitud.plan.dias_prueba }} días de prueba gratis</dd>
+    <dt>Descripción</dt><dd>{{ solicitud.descripcion_propuesta|default:"Sin descripción"|linebreaksbr }}</dd>
+    {% if solicitud.motivo_resolucion %}<dt>Última observación</dt><dd>{{ solicitud.motivo_resolucion }}</dd>{% endif %}
+  </dl>
+</div>
+
+{% if revisable %}
+<div class="acciones">
+  <form method="post" action="{% url 'panel:solicitud_resolver' solicitud.pk %}" class="tarjeta">
+    {% csrf_token %}<input type="hidden" name="accion" value="aprobar_formal">
+    <h2>Aprobar como FORMAL</h2>
+    <p>Ficha completa, reservas y pago en línea.</p>
+    {% if puede_formal %}
+      <label><input type="checkbox" name="inicio_verificado" required style="width:auto"> Verifiqué en el SII que este RUT tiene inicio de actividades</label>
+      <button class="boton" type="submit">Aprobar como formal</button>
+    {% else %}
+      <p class="nota">No disponible: el emprendedor declaró que no tiene inicio de actividades.</p>
+    {% endif %}
+  </form>
+
+  <form method="post" action="{% url 'panel:solicitud_resolver' solicitud.pk %}" class="tarjeta">
+    {% csrf_token %}<input type="hidden" name="accion" value="aprobar_informal">
+    <h2>Aprobar como INFORMAL</h2>
+    <p>Perfil general con contacto por WhatsApp, sin reservas ni pago en línea. Tendrá un plazo para formalizarse.</p>
+    <button class="boton secundario" type="submit">Aprobar como informal</button>
+  </form>
+
+  <form method="post" action="{% url 'panel:solicitud_resolver' solicitud.pk %}" class="tarjeta">
+    {% csrf_token %}<input type="hidden" name="accion" value="observar">
+    <h2>Pedir correcciones</h2>
+    {% for opcion in form_observar.campos %}<label style="font-weight:400">{{ opcion.tag }} {{ opcion.choice_label }}</label>{% endfor %}
+    <label for="motivo-obs">Qué debe corregir</label>
+    <textarea id="motivo-obs" name="motivo" rows="3" minlength="10" required></textarea>
+    <button class="boton" type="submit">Enviar enlace de corrección</button>
+  </form>
+
+  <form method="post" action="{% url 'panel:solicitud_resolver' solicitud.pk %}" class="tarjeta">
+    {% csrf_token %}<input type="hidden" name="accion" value="rechazar">
+    <h2>Rechazar</h2>
+    <label for="motivo-rech">Motivo del rechazo</label>
+    <textarea id="motivo-rech" name="motivo" rows="3" minlength="10" required></textarea>
+    <button class="boton peligro" type="submit">Rechazar solicitud</button>
+  </form>
+</div>
+{% endif %}
+{% endblock %}

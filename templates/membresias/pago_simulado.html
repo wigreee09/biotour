@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% load biotour %}
+{% block titulo %}Pago simulado{% endblock %}
+{% block head %}
+<style>
+  .pago-card { max-width: 640px; margin: 2rem auto; padding: clamp(1.25rem, 4vw, 2.5rem); border-radius: 24px; box-shadow: var(--sombra); }
+  .pago-resumen { display: grid; gap: .75rem; margin: 1.5rem 0; }
+  .pago-dato { padding: .9rem 1rem; border: 1px solid var(--linea); border-radius: 14px; background: var(--fondo-claro); overflow-wrap: anywhere; }
+  .pago-acciones { display: flex; flex-wrap: wrap; gap: .75rem; }
+  .pago-acciones .boton { margin-top: .25rem; }
+</style>
+{% endblock %}
+{% block contenido %}
+<section class="tarjeta pago-card">
+  <h1>Pasarela de pago (modo simulado)</h1>
+  <p class="nota">Esta pantalla reemplaza a Mercado Pago en el entorno de pruebas. No se realiza ningún cobro real.</p>
+  <div class="pago-resumen">
+    <div class="pago-dato"><strong>Concepto:</strong> Membresía BioTour · {{ pago.plan.nombre }}</div>
+    <div class="pago-dato"><strong>Monto:</strong> {{ pago.monto|clp }}</div>
+    <div class="pago-dato"><strong>Transacción:</strong> {{ pago.id_transaccion_pasarela }}</div>
+  </div>
+  <form method="post" class="pago-acciones">
+    {% csrf_token %}
+    <button class="boton" type="submit" name="resultado" value="aprobar">Aprobar pago</button>
+    <button class="boton peligro" type="submit" name="resultado" value="rechazar">Rechazar pago</button>
+  </form>
+</section>
+{% endblock %}

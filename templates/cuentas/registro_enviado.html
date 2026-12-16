@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block titulo %}{% translate "Confirma tu correo" %}{% endblock %}
+{% block contenido %}
+<section class="tarjeta angosta">
+  <h1>{% translate "Revisa tu correo" %}</h1>
+  <p>{% blocktranslate %}Te enviamos un enlace a <strong>{{ email }}</strong> para confirmar tu cuenta. Ábrelo para poder iniciar sesión.{% endblocktranslate %}</p>
+  <p class="nota">{% translate "Si no lo ves, revisa la carpeta de spam o correo no deseado." %}</p>
+</section>
+{% endblock %}

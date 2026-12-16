@@ -1,0 +1,196 @@
+{% extends 'base.html' %}
+{% load static i18n %}
+{% block titulo %}{% translate "Inicio" %}{% endblock %}
+{% block head %}
+<style>
+  .portada {
+    position: relative;
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    color: #fff;
+  }
+  .portada video,
+  .portada .fondo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+  }
+  .portada .velo {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(90deg, rgba(47, 69, 25, .82), rgba(47, 69, 25, .38) 68%, rgba(47, 69, 25, .16));
+  }
+  .portada .texto {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 4.5rem 2.5rem 5.5rem;
+  }
+  .portada h1 {
+    max-width: 720px;
+    margin: 1rem 0;
+    color: #fff;
+    font-size: clamp(3rem, 6vw, 4.8rem);
+    line-height: 1.05;
+  }
+  .portada p {
+    max-width: 580px;
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+  .portada .boton {
+    height: 48px;
+    margin-top: 2rem;
+  }
+  .bloque { padding: 1.5rem 0 0; }
+  .bloque + .bloque { padding-top: 2.5rem; }
+  .bloque h2 { margin-bottom: 1.5rem; font-size: 2.25rem; }
+  .tarjetas {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.6rem;
+  }
+  .tarjeta-mini {
+    background: var(--blanco);
+    border: 1px solid var(--borde);
+    border-radius: 20px;
+    overflow: hidden;
+    text-decoration: none;
+    color: var(--texto);
+    transition: transform .25s, box-shadow .25s;
+  }
+  .tarjeta-mini:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--sombra);
+  }
+  .tarjeta-mini .imagen {
+    position: relative;
+    height: 210px;
+    background: var(--cielo);
+  }
+  .tarjeta-mini .imagen img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .tarjeta-mini .cuerpo {
+    display: flex;
+    flex-direction: column;
+    gap: .35rem;
+    padding: 1.1rem 1.25rem 1.25rem;
+  }
+  .tarjeta-mini h3 { margin: 0; font-size: 1.2rem; }
+  .tarjeta-mini .nota { margin: 0; }
+  .referencial {
+    position: absolute;
+    left: .75rem;
+    bottom: .75rem;
+    padding: .2rem .6rem;
+    border-radius: 999px;
+    background: rgba(47, 69, 25, .86);
+    color: #fff;
+    font-size: .75rem;
+    font-weight: 700;
+  }
+  .eventos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .evento { padding: 1.35rem 1.35rem 1.5rem; }
+  .fecha {
+    display: inline-flex;
+    align-items: center;
+    min-height: 54px;
+    padding: .55rem .85rem;
+    border-radius: 14px;
+    background: var(--crema);
+    color: var(--bt-terracota);
+    font-size: 1.15rem;
+    font-weight: 800;
+  }
+  .evento h3 { margin-top: 1rem; }
+  .evento p { margin: .35rem 0 0; }
+  @media (max-width: 900px) {
+    .portada { min-height: 520px; }
+    .portada .texto { padding: 3.5rem 1.2rem 4rem; }
+    .portada h1 { font-size: 2.8rem; }
+    .portada p { font-size: 1.05rem; }
+    .tarjetas, .eventos { grid-template-columns: 1fr; }
+    .tarjeta-mini .imagen { height: 230px; }
+  }
+  @media (max-width: 390px) {
+    .portada { min-height: 480px; }
+    .portada h1 { font-size: 2.35rem; }
+  }
+</style>
+{% endblock %}
+{% block portada %}
+<section class="portada">
+  {% if video %}
+    <video autoplay muted loop playsinline{% if fotos %} poster="{{ fotos.0.archivo.url }}"{% endif %}>
+      <source src="{{ video.archivo.url }}">
+    </video>
+  {% elif fotos %}
+    <img class="fondo" src="{{ fotos.0.archivo.url }}" alt="{{ fotos.0.titulo|default:_('Paisaje del Biobío') }}">
+  {% else %}
+    <img class="fondo" src="{% static 'img/portal/portada.jpg' %}" alt="{% translate 'Paisaje del Biobío' %}">
+  {% endif %}
+  <div class="velo"></div>
+  <div class="texto">
+    <h1>{% translate "Descubre el Biobío" %}</h1>
+    <p>{% translate "Alojamientos y actividades de emprendedores locales en Antuco, Alto Biobío, Santa Bárbara, Los Ángeles y Quilleco." %}</p>
+    <a class="boton" href="{% url 'emprendimientos:buscar' %}">{% translate "Explorar" %}</a>
+  </div>
+</section>
+{% endblock %}
+{% block contenido %}
+
+{% if destacados %}
+<section class="bloque">
+  <h2>{% translate "Destacados" %}</h2>
+  <div class="tarjetas">
+    {% for e in destacados %}
+      <a class="tarjeta-mini" href="{% url 'emprendimientos:ficha' e.pk %}">
+        {% with foto=e.portada %}
+          <div class="imagen">
+            {% if foto %}
+              <img src="{{ foto.url_publica }}" alt="{{ e.nombre }}" loading="lazy">
+            {% else %}
+              <img src="{% static 'img/portal/foto-' %}{{ e.pk|stringformat:"d"|slice:"-1:" }}.jpg"
+                   alt="{% translate 'Paisaje representativo de' %} {{ e.nombre }}" loading="lazy">
+              <span class="referencial">{% translate "Imagen referencial" %}</span>
+            {% endif %}
+          </div>
+        {% endwith %}
+        <div class="cuerpo">
+          <h3>{{ e.nombre }}</h3>
+          <p class="nota">{{ e.comuna }} · {{ e.categoria }}</p>
+        </div>
+      </a>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+{% if eventos %}
+<section class="bloque">
+  <h2>{% translate "Próximos eventos" %}</h2>
+  <div class="tarjetas eventos">
+    {% for ev in eventos %}
+      <article class="tarjeta-mini evento">
+        <p class="fecha">{{ ev.fecha_inicio|date:"d M" }}{% if ev.fecha_fin and ev.fecha_fin != ev.fecha_inicio %} – {{ ev.fecha_fin|date:"d M" }}{% endif %}</p>
+        <h3>{{ ev.titulo }}</h3>
+        <p class="nota">{{ ev.comuna }}</p>
+        {% if ev.descripcion %}<p>{{ ev.descripcion|truncatewords:25 }}</p>{% endif %}
+      </article>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+{% endblock %}

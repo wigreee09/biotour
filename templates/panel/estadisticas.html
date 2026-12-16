@@ -1,0 +1,87 @@
+{% extends 'panel/base_panel.html' %}
+{% block titulo %}Estadísticas{% endblock %}
+{% block panel %}
+<style>
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 1rem; margin: 1rem 0; }
+  .kpi { background: var(--blanco); border: 1px solid var(--borde); border-radius: 12px; padding: 1rem; }
+  .kpi .valor { font-size: 2rem; font-weight: 700; color: var(--texto); }
+  .kpi .rotulo { color: var(--suave); }
+  .bloques { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; }
+  .barras { list-style: none; padding: 0; margin: 0; }
+  .barras li { margin: .45rem 0; }
+  .barras .fila { display: flex; justify-content: space-between; gap: 1rem; }
+  .barras .pista { background: #eef1ec; border-radius: 4px; height: 8px; margin-top: .2rem; }
+  .barras .relleno { background: var(--turquesa); height: 8px; border-radius: 4px; }
+</style>
+
+<h1>Estadísticas del portal</h1>
+<form method="get" class="filtros">
+  <label for="f-dias">Periodo</label>
+  <select id="f-dias" name="dias" onchange="this.form.submit()" style="width:auto">
+    {% for valor, nombre in periodos.items %}<option value="{{ valor }}" {% if valor == dias %}selected{% endif %}>{{ nombre }}</option>{% endfor %}
+  </select>
+  <noscript><button class="boton" type="submit">Ver</button></noscript>
+</form>
+<p class="nota">Datos anónimos de {{ periodo|lower }}. No incluye ventas ni reservas de los emprendedores.</p>
+
+<div class="kpis">
+  <div class="kpi"><div class="valor">{{ total_visitas }}</div><div class="rotulo">Visitas a fichas</div></div>
+  <div class="kpi"><div class="valor">{{ total_busquedas }}</div><div class="rotulo">Búsquedas</div></div>
+  <div class="kpi"><div class="valor">{{ porcentaje_sin_resultados }}%</div><div class="rotulo">Búsquedas sin resultados</div></div>
+  <div class="kpi"><div class="valor">{{ total_solicitudes }}</div><div class="rotulo">Solicitudes de afiliación</div></div>
+</div>
+
+<div class="bloques">
+  <section class="tarjeta">
+    <h2>Fichas más visitadas</h2>
+    <ul class="barras">
+      {% for f in top_fichas %}<li><div class="fila"><span>{{ f.emprendimiento__nombre }}</span><span>{{ f.total }}</span></div><div class="pista"><div class="relleno" style="width:{{ f.porcentaje }}%"></div></div></li>
+      {% empty %}<li class="nota">Aún no hay visitas en este periodo.</li>{% endfor %}
+    </ul>
+  </section>
+  <section class="tarjeta">
+    <h2>Visitas por comuna</h2>
+    <ul class="barras">
+      {% for f in visitas_por_comuna %}<li><div class="fila"><span>{{ f.comuna__nombre }}</span><span>{{ f.total }}</span></div><div class="pista"><div class="relleno" style="width:{{ f.porcentaje }}%"></div></div></li>
+      {% empty %}<li class="nota">Sin datos.</li>{% endfor %}
+    </ul>
+  </section>
+  <section class="tarjeta">
+    <h2>Idioma de los visitantes</h2>
+    <ul class="barras">
+      {% for f in visitas_por_idioma %}<li><div class="fila"><span>{{ f.nombre }}</span><span>{{ f.porcentaje }}%</span></div><div class="pista"><div class="relleno" style="width:{{ f.porcentaje }}%"></div></div></li>
+      {% empty %}<li class="nota">Sin datos.</li>{% endfor %}
+    </ul>
+  </section>
+  <section class="tarjeta">
+    <h2>Comunas más buscadas</h2>
+    <ul class="barras">
+      {% for f in comunas_buscadas %}<li><div class="fila"><span>{{ f.comuna__nombre }}</span><span>{{ f.total }}</span></div><div class="pista"><div class="relleno" style="width:{{ f.porcentaje }}%"></div></div></li>
+      {% empty %}<li class="nota">Sin datos.</li>{% endfor %}
+    </ul>
+  </section>
+  <section class="tarjeta">
+    <h2>Categorías más buscadas</h2>
+    <ul class="barras">
+      {% for f in categorias_buscadas %}<li><div class="fila"><span>{{ f.categoria__nombre }}</span><span>{{ f.total }}</span></div><div class="pista"><div class="relleno" style="width:{{ f.porcentaje }}%"></div></div></li>
+      {% empty %}<li class="nota">Sin datos.</li>{% endfor %}
+    </ul>
+  </section>
+  <section class="tarjeta">
+    <h2>Intereses más buscados</h2>
+    <ul class="barras">
+      {% for f in intereses_buscados %}<li><div class="fila"><span>{{ f.nombre }}</span><span>{{ f.total }}</span></div><div class="pista"><div class="relleno" style="width:{{ f.porcentaje }}%"></div></div></li>
+      {% empty %}<li class="nota">Sin datos.</li>{% endfor %}
+    </ul>
+  </section>
+  <section class="tarjeta">
+    <h2>Solicitudes de afiliación</h2>
+    <table class="tabla">
+      <thead><tr><th>Estado</th><th>Cantidad</th></tr></thead>
+      <tbody>{% for f in solicitudes_por_estado %}<tr><td>{{ f.nombre }}</td><td>{{ f.total }}</td></tr>{% endfor %}</tbody>
+    </table>
+    <p>Aprobadas como formal: <strong>{{ aprobadas_formal }}</strong> · como informal: <strong>{{ aprobadas_informal }}</strong></p>
+    <p>Tiempo promedio de resolución: <strong>{% if dias_promedio_resolucion is not None %}{{ dias_promedio_resolucion }} días{% else %}sin datos{% endif %}</strong></p>
+  </section>
+</div>
+{% endblock %}

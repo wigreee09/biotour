@@ -1,0 +1,5 @@
+Hola {{ e.emprendedor.nombre }}:
+
+¡Buenas noticias! Tu emprendimiento "{{ e.nombre }}" vuelve a estar publicado en el portal de BioTour.
+
+Equipo BioTour

@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block titulo %}Solicitud enviada{% endblock %}
+{% block contenido %}
+<section class="tarjeta angosta">
+  <h1>¡Solicitud enviada!</h1>
+  <p>Recibimos la solicitud de <strong>{{ nombre }}</strong>. BioTour la revisará y te avisará por correo.</p>
+  <p class="nota">Si falta algún dato, te enviaremos un enlace para corregirlo.</p>
+  <a class="boton" href="/">Volver al inicio</a>
+</section>
+{% endblock %}

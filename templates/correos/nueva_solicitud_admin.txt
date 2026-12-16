@@ -1,0 +1,10 @@
+Llegó una nueva solicitud de afiliación.
+
+Emprendimiento: {{ solicitud.nombre_emprendimiento }}
+Responsable: {{ solicitud.nombre_responsable }}
+Comuna: {{ solicitud.comuna }} · Categoría: {{ solicitud.categoria }}
+Situación tributaria: {{ solicitud.get_situacion_tributaria_display }}
+Plan: {{ solicitud.plan }}
+
+Revisar en el panel:
+{{ enlace_panel }}

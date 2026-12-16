@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block titulo %}{% translate "Crear cuenta" %}{% endblock %}
+{% block head %}
+<style>
+  .cuenta-card { max-width: 620px; margin: 2rem auto; padding: 2.25rem 2.5rem; border-radius: 24px; box-shadow: var(--sombra); }
+  .cuenta-card h1 { font-size: 2rem; }
+  .cuenta-card form { display: flex; flex-direction: column; }
+  .cuenta-card form .boton { align-self: flex-start; min-width: 170px; }
+  .cuenta-alternativa { margin: 1.5rem 0 0; padding-top: 1rem; border-top: 1px solid var(--linea); }
+  @media (max-width: 540px) { .cuenta-card { margin: 1rem auto; padding: 1.4rem; } }
+</style>
+{% endblock %}
+{% block contenido %}
+<section class="tarjeta cuenta-card">
+  <h1>{% translate "Crea tu cuenta de viajero" %}</h1>
+  <p>{% translate "Con tu cuenta podrás guardar tus intereses y reservar alojamientos y actividades." %}</p>
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {% for campo in form %}
+      {% if campo.name == 'acepta_terminos' %}
+        <label class="casilla">{{ campo }} {{ campo.label }}</label>
+      {% else %}
+        <label for="{{ campo.id_for_label }}">{{ campo.label }}</label>
+        {{ campo }}
+        {% if campo.help_text %}<small class="nota">{{ campo.help_text }}</small>{% endif %}
+      {% endif %}
+      {% for e in campo.errors %}<div class="mensaje error">{{ e }}</div>{% endfor %}
+    {% endfor %}
+    <button type="submit" class="boton">{% translate "Crear cuenta" %}</button>
+  </form>
+  <p class="cuenta-alternativa">{% translate "¿Ya tienes cuenta?" %} <a href="{% url 'cuentas:login' %}">{% translate "Inicia sesión" %}</a></p>
+</section>
+{% endblock %}

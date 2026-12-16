@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% block head %}
+<style>
+  .panel { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 1.75rem; background: transparent; border: 0; padding: 0; }
+  .panel > section { min-width: 0; }
+  .panel-menu { position: sticky; top: 96px; background: var(--bosque); color: #fff; border: 0; border-radius: 20px; padding: 1.25rem; align-self: start; }
+  .panel-menu h2 { font-size: 1rem; margin: 0 0 .8rem; color: #fff; }
+  .panel-menu a { display: block; padding: .65rem .75rem; margin: .15rem 0; border-radius: 10px; color: #fff; text-decoration: none; font-weight: 600; }
+  .panel-menu a.activo, .panel-menu a:hover { background: rgba(255,255,255,.17); }
+  .tabla-contenedor { width: 100%; overflow-x: auto; border: 1px solid var(--linea); border-radius: 16px; background: #fff; }
+  .tabla { width: 100%; border-collapse: collapse; background: var(--blanco); min-width: 720px; }
+  .tabla th, .tabla td { padding: .8rem .85rem; border-bottom: 1px solid var(--linea); text-align: left; vertical-align: top; }
+  .tabla th { background: var(--bosque); color: #fff; font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; }
+  .tabla tbody tr:last-child td { border-bottom: 0; }
+  .tabla tbody tr:hover { background: #fafbf6; }
+  .etiqueta { display: inline-flex; align-items: center; padding: .2rem .65rem; border-radius: 999px; font-size: .8rem; font-weight: 700; background: #eceee8; color: #4b5548; }
+  .etiqueta.formal { background: var(--bt-verde-suave); color: var(--azul); }
+  .etiqueta.informal { background: #f4ecd6; color: #7a5a12; }
+  .etiqueta.estado-pendiente, .etiqueta.estado-observada { background: #fff1d6; color: #7a4a00; }
+  .etiqueta.estado-reenviada { background: var(--cielo); color: var(--bt-terracota); }
+  .etiqueta.estado-aprobada { background: #dcefdc; color: #1f5f23; }
+  .etiqueta.estado-rechazada { background: #f6dcda; color: #7d2a23; }
+  .etiqueta.estado-prueba, .etiqueta.estado-pendiente-pago { background: #fff1d6; color: #7a4a00; }
+  .etiqueta.estado-activa, .etiqueta.estado-aprobado { background: #dcefdc; color: #1f5f23; }
+  .etiqueta.estado-vencida, .etiqueta.estado-rechazado { background: #f6dcda; color: #7d2a23; }
+  .filtros { display: flex; gap: .8rem; flex-wrap: wrap; align-items: end; margin-bottom: 1rem; }
+  .filtros label { margin: 0; }
+  .filtros select, .filtros input { width: auto; }
+  .acciones { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin-top: 1rem; }
+  .acciones .tarjeta { border-radius: 18px; }
+  .datos { display: grid; grid-template-columns: 200px 1fr; gap: .4rem 1rem; }
+  .datos dt { font-weight: 600; color: var(--suave); }
+  .datos dd { margin: 0; }
+  @media (max-width: 900px) {
+    .panel { grid-template-columns: 1fr; }
+    .panel-menu { position: static; display: flex; flex-wrap: wrap; gap: .25rem; }
+    .panel-menu h2 { flex-basis: 100%; }
+    .panel-menu a { flex: 1 1 160px; }
+    .datos { grid-template-columns: 1fr; }
+  }
+</style>
+{% endblock %}
+{% block contenido %}
+<div class="panel">
+  <nav class="panel-menu" aria-label="Menú del panel">
+    <h2>Panel BioTour</h2>
+    <a href="{% url 'panel:solicitudes' %}" class="{% if seccion == 'solicitudes' %}activo{% endif %}">Solicitudes</a>
+    <a href="/panel/emprendimientos/">Emprendimientos</a>
+    <a href="/membresias/panel/" class="{% if seccion == 'membresias' %}activo{% endif %}">Membresías e ingresos</a>
+    <a href="/panel/resenas/">Reseñas por revisar</a>
+    <a href="{% url 'panel:cambios' %}" class="{% if seccion == 'cambios' %}activo{% endif %}">Cambios propuestos</a>
+    <a href="/panel/calidad/">Baja calificación</a>
+    <a href="/panel/contenido/">Contenido del portal</a>
+    <a href="/panel/estadisticas/" class="{% if seccion == 'estadisticas' %}activo{% endif %}">Estadísticas</a>
+  </nav>
+  <section>{% block panel %}{% endblock %}</section>
+</div>
+{% endblock %}

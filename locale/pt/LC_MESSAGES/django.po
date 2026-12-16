@@ -1,0 +1,479 @@
+# Traducción al portugués del Portal Público y Gestión de BioTour (T15).
+# Para actualizar: python manage.py makemessages -l en -l pt y luego python manage.py compilemessages
+msgid ""
+msgstr ""
+"Project-Id-Version: BioTour Portal Público y Gestión\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-13 17:58-0300\n"
+"PO-Revision-Date: 2026-12-13 18:00-0300\n"
+"Last-Translator: Equipo BioTour\n"
+"Language-Team: Equipo BioTour\n"
+"Language: pt\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/cuentas/forms.py:14
+msgid "Nombre"
+msgstr "Nome"
+
+#: apps/cuentas/forms.py:15 templates/cuentas/login.html:10
+msgid "Correo"
+msgstr "E-mail"
+
+#: apps/cuentas/forms.py:16 templates/cuentas/login.html:12
+msgid "Contraseña"
+msgstr "Senha"
+
+#: apps/cuentas/forms.py:17
+msgid "Mínimo 8 caracteres; no puede ser solo números ni muy común."
+msgstr "Mínimo de 8 caracteres; não pode ter só números nem ser muito comum."
+
+#: apps/cuentas/forms.py:18
+msgid "Repite la contraseña"
+msgstr "Repita a senha"
+
+#: apps/cuentas/forms.py:20 templates/base.html:38 templates/base.html:39
+msgid "Idioma"
+msgstr "Idioma"
+
+#: apps/cuentas/forms.py:21
+msgid "Acepto los términos y condiciones y la política de privacidad"
+msgstr "Aceito os termos e condições e a política de privacidade"
+
+#: apps/cuentas/forms.py:26
+msgid "Ya existe una cuenta con este correo. Inicia sesión."
+msgstr "Já existe uma conta com este e-mail. Faça login."
+
+#: apps/cuentas/forms.py:33
+msgid "Las contraseñas no coinciden."
+msgstr "As senhas não coincidem."
+
+#: apps/cuentas/forms.py:54
+msgid ""
+"Debes confirmar tu correo antes de ingresar. Revisa tu bandeja de entrada."
+msgstr ""
+"Você precisa confirmar seu e-mail antes de entrar. Verifique sua caixa de "
+"entrada."
+
+#: apps/cuentas/senales.py:12
+#, python-format
+msgid "¡Hola, %(nombre)s! Te damos la bienvenida a BioTour."
+msgstr "Olá, %(nombre)s! Boas-vindas ao BioTour."
+
+#: apps/cuentas/views.py:33
+msgid "¡Listo! Tu correo quedó confirmado. Ya puedes iniciar sesión."
+msgstr "Pronto! Seu e-mail foi confirmado. Agora você já pode entrar."
+
+#: apps/emprendimientos/forms.py:10 templates/emprendimientos/buscar.html:34
+msgid "Buscar"
+msgstr "Buscar"
+
+#: apps/emprendimientos/forms.py:11
+msgid "Nombre o palabra clave"
+msgstr "Nome ou palavra-chave"
+
+#: apps/emprendimientos/forms.py:12
+msgid "Comuna"
+msgstr "Comuna"
+
+#: apps/emprendimientos/forms.py:13
+msgid "Todas las comunas"
+msgstr "Todas as comunas"
+
+#: apps/emprendimientos/forms.py:14
+msgid "Categoría"
+msgstr "Categoria"
+
+#: apps/emprendimientos/forms.py:15
+msgid "Todas las categorías"
+msgstr "Todas as categorias"
+
+#: apps/emprendimientos/forms.py:16
+msgid "Intereses"
+msgstr "Interesses"
+
+#: apps/emprendimientos/forms.py:18
+msgid "Solo con reserva en línea"
+msgstr "Somente com reserva on-line"
+
+#: apps/emprendimientos/forms_descubrir.py:9
+msgid "¿Cuántas personas viajan?"
+msgstr "Quantas pessoas vão viajar?"
+
+#: apps/emprendimientos/forms_descubrir.py:10
+msgid "¿Qué les gusta?"
+msgstr "Do que vocês gostam?"
+
+#: apps/emprendimientos/forms_descubrir.py:12
+msgid "Elige al menos un interés."
+msgstr "Escolha pelo menos um interesse."
+
+#: apps/emprendimientos/forms_descubrir.py:13
+msgid "Presupuesto máximo por noche (CLP, opcional)"
+msgstr "Orçamento máximo por noite (CLP, opcional)"
+
+#: apps/emprendimientos/forms_descubrir.py:15
+msgid "Ej.: 60000"
+msgstr "Ex.: 60000"
+
+#: apps/emprendimientos/forms_descubrir.py:16
+msgid "¿Alguna comuna en especial?"
+msgstr "Alguma comuna em especial?"
+
+#: apps/emprendimientos/forms_descubrir.py:17
+msgid "Cualquiera"
+msgstr "Qualquer uma"
+
+#: templates/base.html:21 templates/portal/inicio.html:3
+msgid "Inicio"
+msgstr "Início"
+
+#: templates/base.html:22 templates/emprendimientos/buscar.html:3
+#: templates/portal/inicio.html:29
+msgid "Explorar"
+msgstr "Explorar"
+
+#: templates/base.html:23 templates/emprendimientos/descubrir.html:4
+#: templates/emprendimientos/descubrir.html:18
+msgid "Quiero descubrir"
+msgstr "Quero descobrir"
+
+#: templates/base.html:24
+msgid "Afíliate"
+msgstr "Associe-se"
+
+#: templates/base.html:30
+msgid "Salir"
+msgstr "Sair"
+
+#: templates/base.html:33 templates/cuentas/correo_verificado.html:9
+#: templates/cuentas/login.html:3 templates/cuentas/login.html:6
+msgid "Iniciar sesión"
+msgstr "Entrar"
+
+#: templates/base.html:45
+msgid "Cambiar"
+msgstr "Alterar"
+
+#: templates/base.html:59
+msgid "BioTour · Turismo rural y de naturaleza en la Provincia del Biobío"
+msgstr "BioTour · Turismo rural e de natureza na Província de Biobío"
+
+#: templates/cuentas/correo_verificado.html:3
+msgid "Confirmación de correo"
+msgstr "Confirmação de e-mail"
+
+#: templates/cuentas/correo_verificado.html:7
+msgid "¡Correo confirmado!"
+msgstr "E-mail confirmado!"
+
+#: templates/cuentas/correo_verificado.html:8
+msgid "Tu cuenta de viajero ya está activa."
+msgstr "Sua conta de viajante já está ativa."
+
+#: templates/cuentas/correo_verificado.html:11
+msgid "Enlace no válido"
+msgstr "Link inválido"
+
+#: templates/cuentas/correo_verificado.html:12
+msgid ""
+"Este enlace ya se usó o venció. Si tu correo ya está confirmado, puedes "
+"iniciar sesión."
+msgstr ""
+"Este link já foi usado ou expirou. Se seu e-mail já estiver confirmado, você"
+" pode entrar."
+
+#: templates/cuentas/correo_verificado.html:13
+msgid "Ir a iniciar sesión"
+msgstr "Ir para o login"
+
+#: templates/cuentas/login.html:15
+msgid "Ingresar"
+msgstr "Entrar"
+
+#: templates/cuentas/login.html:17
+msgid "¿Aún no tienes cuenta?"
+msgstr "Ainda não tem conta?"
+
+#: templates/cuentas/login.html:17
+msgid "Regístrate como viajero"
+msgstr "Cadastre-se como viajante"
+
+#: templates/cuentas/registro.html:3 templates/cuentas/registro.html:20
+msgid "Crear cuenta"
+msgstr "Criar conta"
+
+#: templates/cuentas/registro.html:6
+msgid "Crea tu cuenta de viajero"
+msgstr "Crie sua conta de viajante"
+
+#: templates/cuentas/registro.html:7
+msgid ""
+"Con tu cuenta podrás guardar tus intereses y reservar alojamientos y "
+"actividades."
+msgstr ""
+"Com sua conta você poderá salvar seus interesses e reservar hospedagens e "
+"atividades."
+
+#: templates/cuentas/registro.html:22
+msgid "¿Ya tienes cuenta?"
+msgstr "Já tem conta?"
+
+#: templates/cuentas/registro.html:22
+msgid "Inicia sesión"
+msgstr "Entre"
+
+#: templates/cuentas/registro_enviado.html:3
+msgid "Confirma tu correo"
+msgstr "Confirme seu e-mail"
+
+#: templates/cuentas/registro_enviado.html:6
+msgid "Revisa tu correo"
+msgstr "Verifique seu e-mail"
+
+#: templates/cuentas/registro_enviado.html:7
+#, python-format
+msgid ""
+"Te enviamos un enlace a <strong>%(email)s</strong> para confirmar tu cuenta."
+" Ábrelo para poder iniciar sesión."
+msgstr ""
+"Enviamos um link para <strong>%(email)s</strong> para confirmar sua conta. "
+"Abra-o para poder entrar."
+
+#: templates/cuentas/registro_enviado.html:8
+msgid "Si no lo ves, revisa la carpeta de spam o correo no deseado."
+msgstr "Se não encontrar, verifique a pasta de spam ou lixo eletrônico."
+
+#: templates/emprendimientos/buscar.html:25
+msgid "Explora el Biobío"
+msgstr "Explore o Biobío"
+
+#: templates/emprendimientos/buscar.html:27
+msgid "Filtros de búsqueda"
+msgstr "Filtros de busca"
+
+#: templates/emprendimientos/buscar.html:35
+msgid "Limpiar filtros"
+msgstr "Limpar filtros"
+
+#: templates/emprendimientos/buscar.html:39
+#, python-format
+msgid "%(total)s resultado"
+msgid_plural "%(total)s resultados"
+msgstr[0] "%(total)s resultado"
+msgstr[1] "%(total)s resultados"
+
+#: templates/emprendimientos/buscar.html:44
+msgid "Sin foto"
+msgstr "Sem foto"
+
+#: templates/emprendimientos/buscar.html:49
+#: templates/emprendimientos/ficha.html:26
+msgid "Reserva en línea"
+msgstr "Reserva on-line"
+
+#: templates/emprendimientos/buscar.html:49
+#: templates/emprendimientos/ficha.html:26
+msgid "Contacto por WhatsApp"
+msgstr "Contato por WhatsApp"
+
+#: templates/emprendimientos/buscar.html:54
+msgid ""
+"No encontramos emprendimientos con esos filtros. Prueba con otra comuna o "
+"quita algún interés."
+msgstr ""
+"Não encontramos empreendimentos com esses filtros. Tente outra comuna ou "
+"retire algum interesse."
+
+#: templates/emprendimientos/buscar.html:58
+msgid "Páginas"
+msgstr "Páginas"
+
+#: templates/emprendimientos/buscar.html:59
+msgid "Anterior"
+msgstr "Anterior"
+
+#: templates/emprendimientos/buscar.html:60
+#, python-format
+msgid "Página %(actual)s de %(total)s"
+msgstr "Página %(actual)s de %(total)s"
+
+#: templates/emprendimientos/buscar.html:61
+msgid "Siguiente"
+msgstr "Próxima"
+
+#: templates/emprendimientos/descubrir.html:19
+msgid ""
+"Cuéntanos cómo es tu viaje y te recomendamos lugares del Biobío hechos para "
+"ti."
+msgstr ""
+"Conte-nos como é sua viagem e recomendaremos lugares do Biobío feitos para "
+"você."
+
+#: templates/emprendimientos/descubrir.html:30
+msgid "Ver recomendaciones"
+msgstr "Ver recomendações"
+
+#: templates/emprendimientos/descubrir.html:35
+msgid "Elige al menos un interés para ver tus recomendaciones."
+msgstr "Escolha pelo menos um interesse para ver suas recomendações."
+
+#: templates/emprendimientos/descubrir.html:37
+#, python-format
+msgid "Recomendado para %(personas)s persona"
+msgid_plural "Recomendado para %(personas)s personas"
+msgstr[0] "Recomendado para %(personas)s pessoa"
+msgstr[1] "Recomendado para %(personas)s pessoas"
+
+#: templates/emprendimientos/descubrir.html:38
+#, python-format
+msgid ""
+"Tu presupuesto: hasta %(monto)s por noche. El precio exacto para tu grupo lo"
+" verás al reservar."
+msgstr ""
+"Seu orçamento: até %(monto)s por noite. Você verá o preço exato para seu "
+"grupo ao reservar."
+
+#: templates/emprendimientos/descubrir.html:48
+#, python-format
+msgid ""
+"Aún no tenemos lugares que coincidan con esos intereses. Prueba con otros o "
+"<a href=\"%(url_buscar)s\">explora todo el catálogo</a>."
+msgstr ""
+"Ainda não temos lugares que combinem com esses interesses. Tente outros ou "
+"<a href=\"%(url_buscar)s\">explore todo o catálogo</a>."
+
+#: templates/emprendimientos/ficha.html:20
+msgid "Volver a explorar"
+msgstr "Voltar a explorar"
+
+#: templates/emprendimientos/ficha.html:27
+#, python-format
+msgid "%(total)s reseña"
+msgid_plural "%(total)s reseñas"
+msgstr[0] "%(total)s avaliação"
+msgstr[1] "%(total)s avaliações"
+
+#: templates/emprendimientos/ficha.html:32
+#, python-format
+msgid "Foto de %(nombre)s"
+msgstr "Foto de %(nombre)s"
+
+#: templates/emprendimientos/ficha.html:34
+msgid "Pronto agregaremos fotos de este lugar"
+msgstr "Em breve adicionaremos fotos deste lugar"
+
+#: templates/emprendimientos/ficha.html:41
+msgid "Sobre este lugar"
+msgstr "Sobre este lugar"
+
+#: templates/emprendimientos/ficha.html:45
+msgid "Ideal para"
+msgstr "Ideal para"
+
+#: templates/emprendimientos/ficha.html:50
+msgid "Opiniones de viajeros"
+msgstr "Opiniões de viajantes"
+
+#: templates/emprendimientos/ficha.html:62
+msgid "Reserva"
+msgstr "Reserva"
+
+#: templates/emprendimientos/ficha.html:64
+msgid "Ver disponibilidad y reservar"
+msgstr "Ver disponibilidade e reservar"
+
+#: templates/emprendimientos/ficha.html:66
+msgid "Las reservas se gestionan en el módulo de Reservas de BioTour."
+msgstr "As reservas são feitas no módulo de Reservas do BioTour."
+
+#: templates/emprendimientos/ficha.html:69
+#, python-format
+msgid "Política de cancelación: %(politica)s"
+msgstr "Política de cancelamento: %(politica)s"
+
+#: templates/emprendimientos/ficha.html:72
+#, python-format
+msgid "Con %(horas)s horas o más de anticipación"
+msgstr "Com %(horas)s horas ou mais de antecedência"
+
+#: templates/emprendimientos/ficha.html:72
+msgid "Con menos anticipación"
+msgstr "Com menos antecedência"
+
+#: templates/emprendimientos/ficha.html:72
+#, python-format
+msgid "%(porcentaje)s %% de reembolso"
+msgstr "%(porcentaje)s %% de reembolso"
+
+#: templates/emprendimientos/ficha.html:77
+msgid "Contacto"
+msgstr "Contato"
+
+#: templates/emprendimientos/ficha.html:78
+msgid "Escríbele directamente al emprendedor para consultar disponibilidad."
+msgstr "Escreva diretamente ao empreendedor para consultar a disponibilidade."
+
+#: templates/emprendimientos/ficha.html:79
+msgid "Escribir por WhatsApp"
+msgstr "Escrever pelo WhatsApp"
+
+#: templates/emprendimientos/ficha.html:80
+msgid "Este emprendimiento aún no ofrece reservas ni pago en línea."
+msgstr "Este empreendimento ainda não oferece reservas nem pagamento on-line."
+
+#: templates/portal/inicio.html:23
+msgid "Paisaje del Biobío"
+msgstr "Paisagem do Biobío"
+
+#: templates/portal/inicio.html:27
+msgid "Descubre el Biobío"
+msgstr "Descubra o Biobío"
+
+#: templates/portal/inicio.html:28
+msgid ""
+"Alojamientos y actividades de emprendedores locales en Antuco, Alto Biobío, "
+"Santa Bárbara, Los Ángeles y Quilleco."
+msgstr ""
+"Hospedagens e atividades de empreendedores locais em Antuco, Alto Biobío, "
+"Santa Bárbara, Los Ángeles e Quilleco."
+
+#: templates/portal/inicio.html:35
+msgid "Destacados"
+msgstr "Destaques"
+
+#: templates/portal/inicio.html:49
+msgid "Próximos eventos"
+msgstr "Próximos eventos"
+
+#: templates/base.html
+msgid "Menú"
+msgstr "Menu"
+
+#: templates/base.html
+msgid "Para viajeros"
+msgstr "Para viajantes"
+
+#: templates/base.html
+msgid "Para emprendedores"
+msgstr "Para empreendedores"
+
+msgid "Buscador"
+msgstr "Buscador"
+
+msgid "Mis reservas"
+msgstr "Minhas reservas"
+
+msgid "Mis reseñas"
+msgstr "Minhas avaliações"
+
+msgid "Mi perfil"
+msgstr "Meu perfil"
+
+msgid "Espacio Emprendedor"
+msgstr "Espaço do Empreendedor"
+
+msgid "Reservar"
+msgstr "Reservar"

@@ -1,0 +1,10 @@
+Hola {{ solicitud.nombre_responsable }}:
+
+Recibimos tu solicitud para afiliar "{{ solicitud.nombre_emprendimiento }}" a BioTour.
+
+Plan elegido: {{ solicitud.plan }}
+No se te cobrará nada al postular. Si tu solicitud es aprobada, comenzará tu prueba gratis.
+
+BioTour revisará tus datos y te responderá por este medio. Si falta algo, te enviaremos un enlace para corregirlo.
+
+Equipo BioTour

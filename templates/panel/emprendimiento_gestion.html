@@ -1,0 +1,55 @@
+{% extends 'panel/base_panel.html' %}
+{% block titulo %}Gestionar {{ e.nombre }}{% endblock %}
+{% block panel %}
+<p><a href="{% url 'gestion:lista' %}">← Volver a emprendimientos</a></p>
+<h1>{{ e.nombre }}</h1>
+<p>
+  <span class="etiqueta {% if e.es_formal %}formal{% else %}informal{% endif %}">{{ e.tipo_formalizacion|title }}</span>
+  <span class="etiqueta">{{ e.get_estado_display }}</span>
+</p>
+
+<div class="tarjeta">
+  <dl class="datos">
+    <dt>Responsable</dt><dd>{{ e.emprendedor.nombre }} · {{ e.emprendedor.email }}</dd>
+    <dt>Plan</dt><dd>{{ s.plan }}{% if s.monto_mensual %} · ${{ s.monto_mensual }} mensual{% else %} · a convenir{% endif %}</dd>
+    <dt>Membresía</dt><dd>{{ s.get_estado_display }}</dd>
+    <dt>Prueba gratis</dt><dd>{{ s.fecha_inicio_prueba|date:"d-m-Y" }} al {{ s.fecha_fin_prueba|date:"d-m-Y" }}</dd>
+    {% if s.proximo_vencimiento %}<dt>Próximo vencimiento</dt><dd>{{ s.proximo_vencimiento|date:"d-m-Y" }}</dd>{% endif %}
+    {% if s.motivo_baja %}<dt>Motivo registrado</dt><dd>{{ s.motivo_baja }}{% if s.fecha_baja %} ({{ s.fecha_baja|date:"d-m-Y" }}){% endif %}</dd>{% endif %}
+    {% if s.admin_baja %}<dt>Última acción por</dt><dd>{{ s.admin_baja.nombre }}</dd>{% endif %}
+  </dl>
+</div>
+
+<div class="acciones">
+  {% if publicado %}
+  <form method="post" action="{% url 'gestion:accion' e.pk %}" class="tarjeta">
+    {% csrf_token %}<input type="hidden" name="accion" value="ocultar">
+    <h2>Ocultar</h2>
+    <p>Deja de aparecer en el portal. La cuenta y los datos se conservan.</p>
+    <label for="motivo-ocultar">Motivo</label>
+    <select id="motivo-ocultar" name="motivo">{% for v, n in form.fields.motivo.choices %}<option value="{{ v }}">{{ n }}</option>{% endfor %}</select>
+    <button class="boton secundario" type="submit">Ocultar emprendimiento</button>
+  </form>
+  {% endif %}
+
+  {% if not publicado %}
+  <form method="post" action="{% url 'gestion:accion' e.pk %}" class="tarjeta">
+    {% csrf_token %}<input type="hidden" name="accion" value="reactivar">
+    <h2>Reactivar</h2>
+    <p>Vuelve a publicarse en el portal.</p>
+    <button class="boton" type="submit">Reactivar emprendimiento</button>
+  </form>
+  {% endif %}
+
+  {% if not dado_de_baja %}
+  <form method="post" action="{% url 'gestion:accion' e.pk %}" class="tarjeta">
+    {% csrf_token %}<input type="hidden" name="accion" value="cancelar">
+    <h2>Cancelar suscripción</h2>
+    <p>Da de baja el emprendimiento y su membresía.</p>
+    <label for="motivo-cancelar">Motivo</label>
+    <select id="motivo-cancelar" name="motivo">{% for v, n in form.fields.motivo.choices %}<option value="{{ v }}">{{ n }}</option>{% endfor %}</select>
+    <button class="boton peligro" type="submit">Cancelar suscripción</button>
+  </form>
+  {% endif %}
+</div>
+{% endblock %}

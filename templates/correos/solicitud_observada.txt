@@ -1,0 +1,12 @@
+Hola {{ solicitud.nombre_responsable }}:
+
+Revisamos tu solicitud para "{{ solicitud.nombre_emprendimiento }}" y necesitamos que corrijas algunos datos:
+{% for c in campos %}
+- {{ c }}{% endfor %}
+
+Observación: {{ solicitud.motivo_resolucion }}
+
+Corrige solo esos campos en este enlace (es de un solo uso):
+{{ enlace }}
+
+Equipo BioTour

@@ -1,0 +1,9 @@
+Hola {{ e.emprendedor.nombre }}:
+
+Se canceló la suscripción de tu emprendimiento "{{ e.nombre }}" en BioTour y dejó de aparecer en el portal.
+
+Motivo: {{ motivo }}
+
+Si quieres volver a participar, escríbenos y con gusto te ayudamos.
+
+Equipo BioTour

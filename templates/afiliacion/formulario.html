@@ -1,0 +1,96 @@
+{% extends 'base.html' %}
+{% load biotour %}
+{% block titulo %}Afíliate a BioTour{% endblock %}
+{% block head %}
+<style>
+  .afiliacion-card { padding: clamp(1.25rem, 3vw, 2.5rem); border-radius: 24px; }
+  .afiliacion-card > h1 { font-size: 2.3rem; }
+  .planes { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.25rem; margin: 1.5rem 0 2rem; }
+  .plan { position: relative; background: #fff; border: 2px solid var(--linea); border-radius: 24px; padding: 1.5rem;
+    transition: transform .2s, box-shadow .2s; }
+  .plan:hover { transform: translateY(-4px); box-shadow: var(--sombra); }
+  .plan h2 { margin-top: 0; }
+  .plan .precio { font-size: 1.6rem; font-weight: 700; color: var(--bosque); }
+  .plan-opcion { display: flex; align-items: flex-start; gap: .65rem; border: 2px solid var(--linea); border-radius: 16px;
+    padding: .8rem 1rem; font-weight: 700; margin: .55rem 0; cursor: pointer; }
+  .plan-opcion:has(input:checked) { border-color: var(--bosque); background: #f3f6ea; }
+  .plan-opcion input, .radios input, .casilla input { width: auto; flex: 0 0 auto; margin-top: .2rem; }
+  .radios label { display: flex; align-items: flex-start; gap: .65rem; border: 1px solid var(--linea); border-radius: 14px;
+    padding: .8rem 1rem; font-weight: 500; margin: .5rem 0; }
+  .grupo { position: relative; margin-top: 1.5rem; padding: 1.25rem 1.25rem 1.25rem 4.25rem;
+    border: 1px solid var(--linea); border-radius: 18px; background: #fff; counter-increment: paso; }
+  form { counter-reset: paso; }
+  .grupo::before { content: counter(paso); position: absolute; top: 1.2rem; left: 1.2rem; width: 2rem; height: 2rem;
+    display: grid; place-items: center; border-radius: 50%; background: var(--bosque); color: #fff; font-weight: 700; }
+  .casilla { margin-top: .5rem; }
+  .afiliacion-card > form > .boton { margin-left: 4.25rem; }
+  .doble { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; }
+  @media (max-width: 760px) {
+    .doble { grid-template-columns: 1fr; }
+    .afiliacion-card > form > .boton { margin-left: 0; }
+    .grupo { padding-left: 1rem; padding-top: 3.5rem; }
+    .grupo::before { top: .8rem; left: 1rem; }
+  }
+</style>
+{% endblock %}
+{% block contenido %}
+<section class="tarjeta afiliacion-card">
+  <h1>Afíliate a BioTour</h1>
+  <p>Publica tu alojamiento, actividad o emprendimiento en el portal de turismo rural del Biobío.
+     <strong>No pagas nada al postular</strong>: si BioTour aprueba tu solicitud, partes con días de prueba gratis.</p>
+
+  <div class="planes">
+    {% for p in planes %}
+      <div class="plan">
+        <h2>{{ p.nombre }}</h2>
+        <p class="precio">{% if p.precio_mensual %}{{ p.precio_mensual|clp }} <small>al mes</small>{% else %}A convenir{% endif %}</p>
+        <p>{{ p.descripcion }}</p>
+        <p class="nota">{{ p.dias_prueba }} días de prueba gratis. {% if p.precio_mensual %}Después, pago mensual con Mercado Pago.{% else %}Después, el valor se acuerda directamente con BioTour.{% endif %}</p>
+      </div>
+    {% endfor %}
+  </div>
+
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {% for e in form.non_field_errors %}<div class="mensaje error">{{ e }}</div>{% endfor %}
+
+    <div class="grupo">
+      <label>{{ form.plan.label }}</label>
+      {% for opcion in form.plan %}<label class="plan-opcion">{{ opcion.tag }} {{ opcion.choice_label }}</label>{% endfor %}
+      {% for e in form.plan.errors %}<div class="mensaje error">{{ e }}</div>{% endfor %}
+    </div>
+
+    <div class="grupo radios">
+      <label>{{ form.situacion_tributaria.label }}</label>
+      {% for opcion in form.situacion_tributaria %}<label>{{ opcion.tag }} {{ opcion.choice_label }}</label>{% endfor %}
+      {% for e in form.situacion_tributaria.errors %}<div class="mensaje error">{{ e }}</div>{% endfor %}
+      <p class="nota">Si aún no tienes inicio de actividades, igual puedes postular: publicaremos un perfil general con contacto por WhatsApp, sin reservas ni pago en línea, y tendrás un plazo para formalizarte.</p>
+    </div>
+
+    <div class="grupo doble">
+      {% for campo in form %}
+        {% if campo.name not in 'plan situacion_tributaria acepta_terminos acepta_compromiso_calidad descripcion_propuesta' %}
+          <div>
+            <label for="{{ campo.id_for_label }}">{{ campo.label }}</label>{{ campo }}
+            {% for e in campo.errors %}<div class="mensaje error">{{ e }}</div>{% endfor %}
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+
+    <div class="grupo">
+      <label for="{{ form.descripcion_propuesta.id_for_label }}">{{ form.descripcion_propuesta.label }}</label>
+      {{ form.descripcion_propuesta }}
+    </div>
+
+    <div class="grupo">
+      <label class="casilla" style="font-weight:400">{{ form.acepta_terminos }} {{ form.acepta_terminos.label }}</label>
+      {% for e in form.acepta_terminos.errors %}<div class="mensaje error">{{ e }}</div>{% endfor %}
+      <label class="casilla" style="font-weight:400">{{ form.acepta_compromiso_calidad }} {{ form.acepta_compromiso_calidad.label }}</label>
+      {% for e in form.acepta_compromiso_calidad.errors %}<div class="mensaje error">{{ e }}</div>{% endfor %}
+    </div>
+
+    <button type="submit" class="boton">Enviar solicitud</button>
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+{% load static i18n %}
+{% load biotour %}
+{% block titulo %}{% translate "Quiero descubrir" %}{% endblock %}
+{% block head %}
+<style>
+  .descubrir { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 2rem; align-items: start; }
+  .descubrir form { position: sticky; top: 100px; }
+  .descubrir label { display: block; font-weight: 700; margin-top: .8rem; }
+  .descubrir .opciones { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: .55rem; }
+  .descubrir .opciones label {
+    display: inline-flex; align-items: center; gap: .45rem; margin: 0; padding: .5rem .85rem;
+    border: 2px solid var(--linea); border-radius: 999px; background: #fff; cursor: pointer;
+    font-size: .9rem; transition: background .2s, border-color .2s;
+  }
+  .descubrir .opciones label:has(input:checked) { background: var(--pastizal); border-color: var(--pastizal); }
+  .descubrir .opciones input { width: auto; accent-color: var(--bosque); }
+  .descubrir .errores { color: var(--error); }
+  .resultados { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+  .ficha-mini { display: flex; flex-direction: column; overflow: hidden; background: #fff; border: 1px solid var(--linea);
+    border-radius: 20px; text-decoration: none; color: var(--texto); transition: transform .25s, box-shadow .25s; }
+  .ficha-mini:hover { transform: translateY(-4px); box-shadow: var(--sombra); }
+  .ficha-mini .foto { position: relative; aspect-ratio: 4 / 3; background: var(--cielo); }
+  .ficha-mini .foto img { width: 100%; height: 100%; object-fit: cover; }
+  .ficha-mini .cuerpo { display: flex; flex-direction: column; align-items: flex-start; gap: .45rem; padding: 1rem 1.1rem 1.2rem; }
+  .ficha-mini h3, .ficha-mini p { margin: 0; }
+  .etiqueta { display: inline-flex; padding: .2rem .65rem; border-radius: 999px; font-size: .78rem;
+    font-weight: 700; background: #e6e9c6; color: #4a5214; margin: .25rem .25rem 0 0; }
+  .etiqueta.formal { background: var(--cielo); color: var(--oscuro); }
+  .etiqueta.informal { background: #f4ecd6; color: #7a5a12; }
+  .etiqueta.calificacion { color: var(--bt-terracota); }
+  .referencial { position: absolute; left: .75rem; bottom: .75rem; padding: .2rem .6rem; border-radius: 999px;
+    background: rgba(47, 69, 25, .86); color: #fff; font-size: .75rem; font-weight: 700; }
+  @media (max-width: 1050px) { .resultados { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 900px) { .descubrir { grid-template-columns: 1fr; } .descubrir form { position: static; } }
+  @media (max-width: 540px) { .resultados { grid-template-columns: 1fr; } }
+</style>
+{% endblock %}
+{% block contenido %}
+<h1>{% translate "Quiero descubrir" %}</h1>
+<p>{% translate "Cuéntanos cómo es tu viaje y te recomendamos lugares del Biobío hechos para ti." %}</p>
+<div class="descubrir">
+  <form method="get" class="tarjeta" novalidate>
+    <label for="{{ form.personas.id_for_label }}">{{ form.personas.label }}</label>{{ form.personas }}
+    {% for e in form.personas.errors %}<div class="mensaje error">{{ e }}</div>{% endfor %}
+    <label>{{ form.intereses.label }}</label>
+    <div class="opciones">{% for opcion in form.intereses %}<label>{{ opcion.tag }} {{ opcion.choice_label }}</label>{% endfor %}</div>
+    {% for e in form.intereses.errors %}<div class="mensaje error">{{ e }}</div>{% endfor %}
+    <label for="{{ form.presupuesto_max.id_for_label }}">{{ form.presupuesto_max.label }}</label>{{ form.presupuesto_max }}
+    {% for e in form.presupuesto_max.errors %}<div class="mensaje error">{{ e }}</div>{% endfor %}
+    <label for="{{ form.comuna.id_for_label }}">{{ form.comuna.label }}</label>{{ form.comuna }}
+    <button type="submit" class="boton">{% translate "Ver recomendaciones" %}</button>
+  </form>
+
+  <section>
+    {% if recomendaciones is None %}
+      <p class="nota">{% translate "Elige al menos un interés para ver tus recomendaciones." %}</p>
+    {% else %}
+      <h2>{% blocktranslate count personas=form.cleaned_data.personas %}Recomendado para {{ personas }} persona{% plural %}Recomendado para {{ personas }} personas{% endblocktranslate %}</h2>
+      {% if form.cleaned_data.presupuesto_max %}<p class="nota">{% blocktranslate with monto=form.cleaned_data.presupuesto_max|clp %}Tu presupuesto: hasta {{ monto }} por noche. El precio exacto para tu grupo lo verás al reservar.{% endblocktranslate %}</p>{% endif %}
+      <div class="resultados">
+        {% for e in recomendaciones %}
+          <a class="ficha-mini" href="{% url 'emprendimientos:ficha' e.pk %}">
+            {% with foto=e.portada %}
+              <div class="foto">
+                {% if foto %}
+                  <img src="{{ foto.url_publica }}" alt="{{ e.nombre }}" loading="lazy">
+                {% else %}
+                  <img src="{% static 'img/portal/foto-' %}{{ e.pk|stringformat:"d"|slice:"-1:" }}.jpg"
+                       alt="{% translate 'Paisaje representativo de' %} {{ e.nombre }}" loading="lazy">
+                  <span class="referencial">{% translate "Imagen referencial" %}</span>
+                {% endif %}
+              </div>
+            {% endwith %}
+            <div class="cuerpo">
+              <h3>{{ e.nombre }}</h3>
+              <p class="nota">{{ e.comuna }} · {{ e.categoria }}</p>
+              <div>{% for i in e.intereses_en_comun %}<span class="etiqueta">{{ i }}</span>{% endfor %}</div>
+              {% if e.es_formal %}<span class="etiqueta formal">{% translate "Reserva en línea" %}</span>{% else %}<span class="etiqueta informal">{% translate "Contacto por WhatsApp" %}</span>{% endif %}
+              {% if e.calificacion_promedio %}<span class="etiqueta calificacion">★ {{ e.calificacion_promedio|floatformat:1 }}</span>{% endif %}
+            </div>
+          </a>
+        {% empty %}
+          {% url 'emprendimientos:buscar' as url_buscar %}<p>{% blocktranslate %}Aún no tenemos lugares que coincidan con esos intereses. Prueba con otros o <a href="{{ url_buscar }}">explora todo el catálogo</a>.{% endblocktranslate %}</p>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

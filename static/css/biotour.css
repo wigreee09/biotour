@@ -1,0 +1,124 @@
+/* =====================================================================
+   BioTour · Estilos del portal
+   Guía de estilo de Reservas (variables.css): colores, Oswald, Quicksand y Bootstrap 5.
+   ===================================================================== */
+/* Oswald alojada en el proyecto (licencia SIL OFL 1.1, ver fonts/OFL-Oswald.txt) */
+@font-face { font-family: 'Oswald'; font-style: normal; font-display: swap; font-weight: 500;
+  src: url('../fonts/oswald-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212; }
+@font-face { font-family: 'Oswald'; font-style: normal; font-display: swap; font-weight: 500;
+  src: url('../fonts/oswald-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+1E00-1E9F, U+1EF2-1EFF, U+20A0-20AB, U+2C60-2C7F, U+A720-A7FF; }
+/* Tipografía Quicksand alojada en el proyecto (licencia SIL OFL 1.1, ver fonts/OFL-Quicksand.txt) */
+@font-face { font-family: 'Quicksand'; font-style: normal; font-display: swap; font-weight: 300 700;
+  src: url('../fonts/quicksand-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Quicksand'; font-style: normal; font-display: swap; font-weight: 300 700;
+  src: url('../fonts/quicksand-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+:root {
+  /* Nombres de las plantillas del portal -> colores de la guía de estilo */
+  --bosque: var(--bt-verde-bosque); --bosque2: #474c07; --oscuro: var(--bt-terracota); --nativo: var(--bt-verde-marca);
+  --pastizal: var(--bt-verde-pastizal); --naranjo: var(--bt-estrella); --accion: var(--bt-naranjo-amanecer);
+  --cielo: var(--bt-verde-suave); --crema: var(--bt-luz-amanecer); --gris: #565c4c; --linea: #dfe1bd;
+  --fondo-claro: var(--bt-luz-amanecer);
+  --verde: var(--bosque); --turquesa: var(--bt-verde-bosque); --azul: var(--bt-verde-bosque); --oliva: var(--nativo);
+  --texto: #2b2b2b; --suave: var(--gris); --fondo: var(--fondo-claro); --blanco: #ffffff;
+  --borde: var(--linea); --error: #7d2a23; --exito: #1f5f23;
+  --radio: 12px; --sombra: 0 4px 14px rgba(0, 0, 0, .12);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; font-family: var(--bt-fuente-cuerpo); font-size: 16px;
+  color: var(--texto); background: var(--fondo); line-height: 1.55; -webkit-font-smoothing: antialiased;
+  display: flex; flex-direction: column; min-height: 100vh;
+}
+img, video { max-width: 100%; }
+a { color: var(--turquesa); }
+h1, h2, h3, h4 { font-family: var(--bt-fuente-titulos); font-weight: 500; letter-spacing: .02em; line-height: 1.2; color: var(--bt-terracota); }
+h1 { font-size: 2.2rem; margin: .2rem 0 1rem; }
+h2 { font-size: 1.45rem; }
+h3 { font-size: 1.1rem; }
+h2, h3, h4 { margin: .83em 0 .6em; }
+:focus-visible { outline: 3px solid var(--bt-foco); outline-offset: 2px; }
+
+/* ---------- Encabezado (el mismo menú de Reservas) ---------- */
+.bt-header { background: var(--bt-verde-bosque); }
+.bt-header .nav-link { color: #fff; font-weight: 600; }
+.bt-header .nav-link:hover, .bt-header .nav-link.activo { color: var(--bt-naranjo-amanecer); }
+.bt-header :focus-visible { outline-color: var(--bt-naranjo-amanecer); }
+.bt-toggler { border-color: rgba(255, 255, 255, .6); }
+.bt-toggler .navbar-toggler-icon { filter: invert(1); }
+.en-linea { display: inline; margin: 0; }
+.enlace { background: none; border: 0; cursor: pointer; font: inherit; padding: 0; }
+
+/* ---------- Contenido y pie ---------- */
+.contenido { width: 100%; max-width: 1200px; margin: 0 auto; padding: 2rem 2.5rem 3.5rem; flex: 1; }
+.contenido.ancho-completo { max-width: none; padding: 0; }
+.pie { background: var(--bt-terracota); color: #eef0cf; font-size: .92rem; margin-top: auto; }
+.pie-columnas { max-width: 1200px; margin: 0 auto; padding: 2.8rem 2.5rem 2rem; display: flex; gap: 3.5rem; flex-wrap: wrap; }
+.pie-columnas img { height: 74px; width: auto; display: block; margin-bottom: .6rem; }
+.pie h4 { color: #fff; margin: 0 0 .6rem; font-size: 1rem; }
+.pie a { color: #dfe6d6; text-decoration: none; display: block; line-height: 2; }
+.pie a:hover { color: var(--pastizal); }
+.pie-copia { border-top: 1px solid rgba(255, 255, 255, .12); text-align: center; padding: 1rem; opacity: .75; font-size: .82rem; }
+
+/* ---------- Tarjetas, formularios y botones ---------- */
+.tarjeta { background: #fff; border: 1px solid var(--linea); border-radius: var(--radio); padding: 1.6rem; }
+.tarjeta + .tarjeta { margin-top: 1rem; }
+.angosta { max-width: 460px; margin: 2rem auto; }
+label { display: block; margin-top: .9rem; font-weight: 700; font-size: .93rem; }
+input, select, textarea {
+  width: 100%; padding: .7rem .9rem; border: 1px solid var(--bt-verde-pastizal); border-radius: .5rem; font: inherit;
+  background: #fff; color: var(--texto); transition: border-color .2s;
+}
+input:focus, select:focus, textarea:focus { border-color: var(--nativo); outline: 0; }
+input[type=file] { padding: .55rem .9rem; }
+input[type=checkbox], input[type=radio] { width: auto; accent-color: var(--bosque); }
+.boton {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem; margin-top: 1rem;
+  min-height: 44px; background: var(--accion); color: #1f1f1f; border: 0; border-radius: .5rem; padding: .7rem 1.4rem;
+  font: inherit; font-weight: 700; cursor: pointer; text-decoration: none; transition: all .2s;
+}
+.boton:hover { background: #efcb3c; color: #1f1f1f; }
+.boton.secundario { background: var(--bosque); color: #fff; }
+.boton.secundario:hover { background: var(--bosque2); color: #fff; }
+.boton.peligro { background: #fff; color: var(--error); border: 2px solid var(--bt-deficiente); }
+.boton.peligro:hover { background: #f6dcda; }
+.boton.contorno { background: #fff; color: var(--bosque); border: 2px solid var(--bosque); }
+.etiqueta {
+  display: inline-flex; align-items: center; padding: .2rem .75rem; border-radius: 999px; font-size: .8rem;
+  font-weight: 700; background: #e6e9c6; color: #4a5214; margin: 0 .3rem .3rem 0;
+}
+.etiqueta.formal { background: var(--cielo); color: var(--oscuro); }
+.etiqueta.informal { background: #f4ecd6; color: #7a5a12; }
+.nota { color: var(--gris); }
+
+/* Las fotos verticales no estiran la tarjeta */
+.ficha-mini .foto { min-height: 0; overflow: hidden; }
+
+/* ---------- Mensajes ---------- */
+.mensajes { max-width: 1200px; margin: 1rem auto 0; padding: 0 2.5rem; width: 100%; }
+.mensaje { padding: .8rem 1.1rem; border-radius: 12px; margin-bottom: .5rem; background: #eef2e6; border-left: 4px solid var(--nativo); }
+.mensaje.error { background: #f6dcda; color: var(--error); border-left-color: var(--bt-deficiente); }
+.mensaje.success { background: #dcefdc; color: var(--exito); border-left-color: var(--bt-verde-nativo); }
+
+/* ---------- Tablas y panel ---------- */
+.tabla { width: 100%; border-collapse: collapse; background: #fff; border-radius: 14px; overflow: hidden; }
+.tabla th { background: var(--bosque); color: #fff; font-size: .8rem; text-transform: uppercase; letter-spacing: .4px; }
+.tabla th, .tabla td { padding: .75rem .8rem; border-bottom: 1px solid var(--linea); text-align: left; vertical-align: top; }
+.kpi { background: #fff; border: 1px solid var(--linea); border-radius: var(--radio); padding: 1.1rem 1.3rem; }
+
+.tarjeta .tabla { min-width: 0; }
+
+/* ---------- Celulares y tablets ---------- */
+@media (max-width: 900px) {
+  .contenido { padding: 1.4rem 1.2rem 2.5rem; }
+  .mensajes { padding: 0 1.2rem; }
+  .pie-columnas { padding: 2rem 1.2rem; gap: 1.8rem; }
+  h1 { font-size: 1.7rem; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }

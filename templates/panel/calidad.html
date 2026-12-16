@@ -1,0 +1,39 @@
+{% extends 'panel/base_panel.html' %}
+{% block titulo %}Baja calificación{% endblock %}
+{% block panel %}
+<h1>Baja calificación</h1>
+<p class="nota">Se abre un seguimiento cuando un emprendimiento con {{ min_resenas }} o más reseñas publicadas baja de {{ umbral }} ★. Tiene 30 días para mejorar.</p>
+
+<h2>En seguimiento</h2>
+<table class="tabla">
+  <thead><tr><th>Emprendimiento</th><th>Calificación detectada</th><th>Actual</th><th>Plazo</th><th>Acción</th></tr></thead>
+  <tbody>
+  {% for s in abiertos %}
+    <tr>
+      <td><strong>{{ s.emprendimiento.nombre }}</strong></td>
+      <td>{{ s.calificacion_detectada }} ★</td>
+      <td>{{ s.emprendimiento.calificacion_promedio|floatformat:1|default:"—" }} ★</td>
+      <td>{{ s.fecha_limite|date:"d-m-Y" }}{% if s.fecha_limite < hoy %} <span class="etiqueta">Vencido</span>{% endif %}</td>
+      <td>
+        <form method="post" action="{% url 'calidad:cerrar_seguimiento' s.pk %}">
+          {% csrf_token %}
+          <input name="observacion" placeholder="Observación (opcional)">
+          <button class="boton" type="submit" name="accion" value="recuperado">Marcar recuperado</button>
+          <button class="boton peligro" type="submit" name="accion" value="baja">Dar de baja</button>
+        </form>
+      </td>
+    </tr>
+  {% empty %}<tr><td colspan="5">No hay emprendimientos en seguimiento.</td></tr>{% endfor %}
+  </tbody>
+</table>
+
+<h2>Cerrados recientemente</h2>
+<table class="tabla">
+  <thead><tr><th>Emprendimiento</th><th>Detectada</th><th>Inicio</th><th>Resultado</th><th>Observación</th></tr></thead>
+  <tbody>
+  {% for s in cerrados %}
+    <tr><td>{{ s.emprendimiento.nombre }}</td><td>{{ s.calificacion_detectada }} ★</td><td>{{ s.fecha_inicio|date:"d-m-Y" }}</td><td>{{ s.get_estado_display }}</td><td>{{ s.observacion|default:"—" }}</td></tr>
+  {% empty %}<tr><td colspan="5">Sin registros.</td></tr>{% endfor %}
+  </tbody>
+</table>
+{% endblock %}

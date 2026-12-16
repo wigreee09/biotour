@@ -1,0 +1,45 @@
+{% extends 'panel/base_panel.html' %}
+{% block titulo %}Emprendimientos{% endblock %}
+{% block panel %}
+<h1>Emprendimientos</h1>
+<form method="get" class="filtros">
+  <div>
+    <label for="f-estado">Publicación</label>
+    <select id="f-estado" name="estado">
+      <option value="">Todos</option>
+      {% for valor, nombre in estados %}<option value="{{ valor }}" {% if estado == valor %}selected{% endif %}>{{ nombre }}</option>{% endfor %}
+    </select>
+  </div>
+  <div>
+    <label for="f-modalidad">Modalidad</label>
+    <select id="f-modalidad" name="modalidad">
+      <option value="">Todas</option>
+      {% for valor, nombre in modalidades %}<option value="{{ valor }}" {% if modalidad == valor %}selected{% endif %}>{{ valor|title }}</option>{% endfor %}
+    </select>
+  </div>
+  <div>
+    <label for="f-q">Buscar</label>
+    <input id="f-q" name="q" value="{{ q }}" placeholder="Emprendimiento o responsable">
+  </div>
+  <button class="boton" type="submit">Filtrar</button>
+</form>
+
+<table class="tabla">
+  <thead><tr><th>Emprendimiento</th><th>Comuna</th><th>Modalidad</th><th>Plan</th><th>Membresía</th><th>Publicación</th><th></th></tr></thead>
+  <tbody>
+  {% for e in emprendimientos %}
+    <tr>
+      <td><strong>{{ e.nombre }}</strong><br><small>{{ e.emprendedor.nombre }}</small></td>
+      <td>{{ e.comuna }}</td>
+      <td><span class="etiqueta {% if e.es_formal %}formal{% else %}informal{% endif %}">{{ e.tipo_formalizacion|title }}</span></td>
+      <td>{{ e.suscripcion.plan }}</td>
+      <td>{{ e.suscripcion.get_estado_display }}</td>
+      <td>{{ e.get_estado_display }}</td>
+      <td><a class="boton" href="{% url 'gestion:detalle' e.pk %}">Gestionar</a></td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="7">No hay emprendimientos con estos filtros.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

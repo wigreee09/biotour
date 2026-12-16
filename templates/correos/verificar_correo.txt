@@ -1,0 +1,10 @@
+Hola {{ usuario.nombre }}:
+
+Gracias por crear tu cuenta de viajero en BioTour.
+
+Confirma tu correo abriendo este enlace (sirve una sola vez y vence en 3 días):
+{{ enlace }}
+
+Si no creaste esta cuenta, puedes ignorar este mensaje.
+
+Equipo BioTour

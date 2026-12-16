@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% load static biotour %}
+{% block titulo %}Pagar mi plan{% endblock %}
+{% block head %}
+<style>
+  .pago-card { max-width: 640px; margin: 2rem auto; }
+  .pago-resumen { display: grid; gap: .75rem; margin: 1.25rem 0; }
+  .pago-dato { padding: .9rem 1rem; border: 1px solid var(--linea); border-radius: 12px; background: var(--fondo-claro); overflow-wrap: anywhere; }
+  .pago-acciones { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; margin-bottom: 1rem; }
+</style>
+{% endblock %}
+{% block contenido %}
+<section class="tarjeta pago-card">
+  <h1>{% if pago.en_revision %}Pago en revisión{% elif pago.estado == 'APROBADO' %}Pago confirmado{% else %}Pagar mi plan{% endif %}</h1>
+  <p class="nota">Mercado Pago en modo de prueba: no se cobra dinero real. Usa solo tarjetas de prueba.</p>
+  <div class="pago-resumen">
+    <div class="pago-dato"><strong>Emprendimiento:</strong> {{ pago.suscripcion.emprendimiento.nombre }}</div>
+    <div class="pago-dato"><strong>Plan:</strong> {{ pago.plan.nombre }}</div>
+    <div class="pago-dato"><strong>Monto:</strong> {{ pago.monto|clp }}</div>
+    <div class="pago-dato"><strong>Referencia:</strong> {{ pago.referencia }}</div>
+  </div>
+  {% if pago.en_revision %}
+    <p>Este pago necesita una revisión de BioTour. Te contactaremos para resolverlo.</p>
+  {% elif pago.estado == 'APROBADO' %}
+    <p>Tu membresía está activa hasta el <strong>{{ pago.suscripcion.proximo_vencimiento|date:"d-m-Y" }}</strong>.</p>
+  {% elif activo %}
+    <div id="pago-espera" data-url="{% url 'membresias:pago_mp_estado' pago.referencia %}" data-orden="{% if orden.mp_id and not orden.cerrada %}1{% endif %}">
+      <div class="pago-acciones">
+        <form id="pago-abrir" method="post" action="{% url 'membresias:pago_mp_abrir' pago.referencia %}" target="_blank" rel="noopener">
+          {% csrf_token %}<button class="boton" type="submit">Pagar con Mercado Pago</button>
+        </form>
+        <button class="boton secundario" type="button" id="pago-consultar">Consultar estado</button>
+      </div>
+      <p id="pago-mensaje" role="status" aria-live="polite">{% if orden.cerrada %}El intento anterior no se completó. Puedes pagar nuevamente.{% else %}El pago se abre en otra ventana. Deja esta página abierta: se actualizará sola cuando Mercado Pago lo confirme.{% endif %}</p>
+    </div>
+    <script src="{% static 'js/pago-mp.js' %}" defer></script>
+  {% else %}
+    <p>Este pago quedó pendiente. Vuelve a iniciarlo desde «Mi membresía».</p>
+  {% endif %}
+  <p><a href="{% url 'membresias:mi_membresia' %}">Volver a Mi membresía</a> · <a href="/app/emprendedor/plan?tab=pagos">Ver mis pagos</a></p>
+</section>
+{% endblock %}

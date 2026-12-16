@@ -1,0 +1,14 @@
+Hola {{ solicitud.nombre_responsable }}:
+
+¡Bienvenido a BioTour! Tu solicitud para "{{ solicitud.nombre_emprendimiento }}" fue aprobada.
+
+{% if formal %}Modalidad: FORMAL. Tu ficha incluye el detalle de tus alojamientos o actividades, reservas y pago en línea.
+{% else %}Modalidad: INFORMAL. Como aún no tienes inicio de actividades en el SII, publicaremos un perfil general de tu emprendimiento con un botón de WhatsApp para que los viajeros te contacten. No incluye reservas ni pago en línea.
+Tienes {{ meses }} meses para formalizarte. Cuando obtengas tu inicio de actividades, súbelo desde tu panel y pasarás a la modalidad formal.
+{% endif %}
+Plan: {{ solicitud.plan }}. Tu prueba gratis dura hasta el {{ suscripcion.fecha_fin_prueba|date:"d-m-Y" }}. No se te cobrará nada antes de esa fecha.
+{% if enlace_clave %}
+Crea tu contraseña para entrar a tu panel:
+{{ enlace_clave }}
+{% endif %}
+Equipo BioTour

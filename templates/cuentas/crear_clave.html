@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block titulo %}Crea tu contraseña{% endblock %}
+{% block head %}
+<style>
+  .clave-card { max-width: 540px; margin: 3rem auto; padding: 2.25rem 2.5rem; border-radius: 24px; box-shadow: var(--sombra); }
+  .clave-card h1 { font-size: 2rem; }
+  .clave-card form { display: flex; flex-direction: column; }
+  .clave-card form .boton { align-self: flex-start; min-width: 170px; }
+  @media (max-width: 540px) { .clave-card { margin: 1rem auto; padding: 1.4rem; } }
+</style>
+{% endblock %}
+{% block contenido %}
+<section class="tarjeta clave-card">
+  {% if validlink %}
+    <h1>Crea tu contraseña</h1>
+    <p>Tu afiliación a BioTour fue aprobada. Define una contraseña para entrar a tu panel.</p>
+    <form method="post" novalidate>
+      {% csrf_token %}
+      {% for campo in form %}
+        <label for="{{ campo.id_for_label }}">{{ campo.label }}</label>
+        {{ campo }}
+        {% for e in campo.errors %}<div class="mensaje error">{{ e }}</div>{% endfor %}
+      {% endfor %}
+      <button type="submit" class="boton">Guardar contraseña</button>
+    </form>
+  {% else %}
+    <h1>Enlace no válido</h1>
+    <p>Este enlace ya se usó o expiró. Escríbenos y te enviaremos uno nuevo.</p>
+  {% endif %}
+</section>
+{% endblock %}

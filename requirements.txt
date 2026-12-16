@@ -1,0 +1,37 @@
+# Librerías de BioTour (Portal, Reservas y pagos). Se instalan con:  pip install -r requirements.txt
+# Versiones fijas, probadas juntas con Python 3.13 y Django 5.2.
+
+# --- Base ---
+Django==5.2.20                        # Framework web (versión LTS)
+mysqlclient==2.2.7                    # Conexión de Django con MariaDB
+python-dotenv==1.2.4                  # Lee la configuración privada desde el archivo .env
+tzdata==2026.6                        # Zonas horarias (Windows no las trae)
+
+# --- API de Reservas y de integración ---
+djangorestframework==3.16.1           # API REST
+djangorestframework_simplejwt==5.5.1  # Tokens JWT que usa React
+django-filter==25.2                   # Filtros de "Explorar"
+django-cors-headers==4.9.0            # Permite llamar a la API desde otro sitio autorizado
+drf-spectacular==0.29.0               # Documentación de la API en /api/docs/
+icalendar==7.3.3                      # Calendario para Google Calendar (archivo .ics)
+
+# --- Seguridad ---
+argon2-cffi==25.1.0                   # Contraseñas con Argon2
+cryptography==51.0.1                  # Cifrado de datos bancarios (FERNET_KEY)
+
+# --- Archivos ---
+Pillow==11.3.0                        # Procesamiento de imágenes
+django-storages==1.14.6               # Fotos y documentos en la nube (Backblaze B2, compatible con S3)
+boto3==1.40.0                         # Cliente S3 que usa django-storages
+
+# --- Pago de planes ---
+requests==2.34.2                      # Llamadas a Mercado Pago de prueba (Orders API)
+mercadopago==2.3.0                    # SDK de Mercado Pago que usa la pasarela original del Portal
+
+# --- Producción ---
+whitenoise==6.8.2                     # Entrega los archivos estáticos y React
+waitress==3.0.2                       # Servidor de producción para Windows
+
+# --- Pruebas ---
+pytest==9.2.0                         # Ejecuta todas las pruebas de Python
+pytest-django==4.14.0                 # Conecta pytest con Django

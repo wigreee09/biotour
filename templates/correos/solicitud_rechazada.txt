@@ -1,0 +1,10 @@
+Hola {{ solicitud.nombre_responsable }}:
+
+Revisamos tu solicitud para "{{ solicitud.nombre_emprendimiento }}" y en esta ocasión no pudimos aprobarla.
+
+Motivo: {{ solicitud.motivo_resolucion }}
+
+Si tienes dudas, puedes escribirnos y con gusto te orientamos.
+
+Equipo BioTour
+
