@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block titulo %}{% translate "Olvidé mi contraseña" %}{% endblock %}
+{% block contenido %}
+<section class="tarjeta angosta">
+  <h1>{% translate "Olvidé mi contraseña" %}</h1>
+  <p>{% translate "Escribe el correo de tu cuenta y te enviamos un enlace para elegir una contraseña nueva." %}</p>
+  {% if espera %}
+    <div class="mensaje error">{% translate "Ya lo pediste hace poco. Espera un momento antes de intentarlo otra vez." %}</div>
+  {% elif enviado %}
+    {% if not fallo and not modo_prueba %}<div class="mensaje success">{% translate "Listo. Si ese correo tiene una cuenta, el enlace ya va en camino y vence en 3 días. Revisa también la carpeta de spam." %}</div>{% endif %}
+    {% include 'cuentas/_aviso_correo.html' %}
+  {% endif %}
+  <form method="post" novalidate>
+    {% csrf_token %}
+    <label for="{{ form.email.id_for_label }}">{{ form.email.label }}</label>
+    {{ form.email }}
+    {% for e in form.email.errors %}<div class="mensaje error">{{ e }}</div>{% endfor %}
+    <button type="submit" class="boton">{% if enviado or espera %}{% translate "Enviar de nuevo" %}{% else %}{% translate "Enviar enlace" %}{% endif %}</button>
+  </form>
+  <p class="nota" style="margin-top:1rem"><a href="{% url 'cuentas:login' %}">{% translate "Volver a iniciar sesión" %}</a></p>
+</section>
+{% endblock %}

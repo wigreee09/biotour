@@ -9,12 +9,11 @@ from datetime import timedelta
 from decimal import Decimal
 
 from django.conf import settings
-from django.core.mail import send_mail
-from django.db import transaction
 from django.template.loader import render_to_string
 from django.utils import timezone
 
 from apps.calificaciones.services import promedio_visible
+from apps.comun.correo import enviar_al_confirmar
 from apps.cuentas.models import Rol, Usuario
 
 from .models import EstadoSeguimiento, SeguimientoCalidad
@@ -55,5 +54,4 @@ def _avisar(emprendimiento, seguimiento):
     admins = list(Usuario.objects.filter(rol=Rol.ADMINISTRADOR, activo=True, bloqueado=False)
                   .values_list('email', flat=True))
     destinos = admins + [emprendimiento.emprendedor.email]
-    transaction.on_commit(lambda: send_mail(f'Alerta de calidad: {emprendimiento.nombre}', texto,
-                                            settings.DEFAULT_FROM_EMAIL, destinos))
+    enviar_al_confirmar(f'Alerta de calidad: {emprendimiento.nombre}', texto, destinos)

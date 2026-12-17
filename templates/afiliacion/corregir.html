@@ -27,7 +27,8 @@
     </form>
   {% else %}
     <h1>Enlace no válido</h1>
-    <p>Este enlace ya se usó o fue reemplazado por uno más nuevo. Revisa el último correo que te envió BioTour o escríbenos para ayudarte.</p>
+    <p>Este enlace ya se usó o fue reemplazado por uno más nuevo. Revisa el último correo que te envió BioTour.</p>
+    <a class="boton" href="{% url 'cuentas:reenviar_correo' %}">Enviarme de nuevo el correo</a>
   {% endif %}
 </section>
 {% endblock %}

@@ -6,6 +6,7 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
 
 from apps.afiliacion.models import EstadoSolicitud, Modalidad, SituacionTributaria, SolicitudAfiliacion
+from apps.comun.correo import modo_prueba
 from apps.cuentas.permisos import solo_administrador
 
 from . import servicios
@@ -47,9 +48,14 @@ def solicitudes(request):
 @solo_administrador
 def solicitud_detalle(request, pk):
     solicitud = get_object_or_404(SolicitudAfiliacion.objects.select_related('plan', 'comuna', 'categoria'), pk=pk)
+    enlace = servicios.enlace_pendiente(solicitud)
     contexto = {
         'seccion': 'solicitudes',
         'solicitud': solicitud,
+        'puede_reenviar': servicios.puede_reenviar(solicitud),
+        'falta_abrir': enlace is not None,
+        # Solo en desarrollo y sin correo configurado: permite probar el flujo completo.
+        'enlace_prueba': enlace if modo_prueba() else None,
         'revisable': solicitud.estado in servicios.ESTADOS_REVISABLES,
         'puede_formal': solicitud.situacion_tributaria == SituacionTributaria.CON_INICIO,
         'form_formal': AprobarFormalForm(),
@@ -80,16 +86,38 @@ def solicitud_resolver(request, pk):
                 raise ValidationError('Marca los campos a corregir y explica el motivo (mínimo 10 caracteres).')
             servicios.observar_solicitud(solicitud, request.user, form.cleaned_data['campos'],
                                          form.cleaned_data['motivo'])
-            messages.success(request, 'Se envió al emprendedor un enlace para corregir su solicitud.')
+            messages.success(request, 'La solicitud quedó observada: el emprendedor debe corregirla.')
         elif accion == 'rechazar':
             form = RechazarForm(request.POST)
             if not form.is_valid():
                 raise ValidationError('Indica el motivo del rechazo (mínimo 10 caracteres).')
             servicios.rechazar_solicitud(solicitud, request.user, form.cleaned_data['motivo'])
-            messages.success(request, 'La solicitud fue rechazada y se avisó al emprendedor.')
+            messages.success(request, 'La solicitud fue rechazada.')
         else:
             raise ValidationError('Acción no válida.')
     except ValidationError as error:
         messages.error(request, ' '.join(error.messages))
         return redirect('panel:solicitud', pk=pk)
+    if getattr(solicitud, 'correo_enviado', None) is False:
+        messages.error(request, 'La decisión quedó guardada, pero el correo al emprendedor no salió. '
+                                'Envíalo de nuevo desde aquí.')
+        return redirect('panel:solicitud', pk=pk)
+    if modo_prueba():
+        return redirect('panel:solicitud', pk=pk)  # ahí está el enlace que iba en el correo
     return redirect('panel:solicitudes')
+
+
+@require_POST
+@solo_administrador
+def solicitud_reenviar(request, pk):
+    """Envía otra vez la respuesta de BioTour, con un enlace vigente si al emprendedor le falta un paso."""
+    solicitud = get_object_or_404(SolicitudAfiliacion, pk=pk)
+    if not servicios.puede_reenviar(solicitud):
+        messages.error(request, 'Esta solicitud no tiene un correo para enviar de nuevo.')
+    elif not servicios.enviar_correo_resolucion(solicitud):
+        messages.error(request, 'El correo no salió. Revisa la configuración del correo e intenta de nuevo.')
+    elif modo_prueba():
+        messages.success(request, 'Modo de prueba: el correo quedó en la ventana donde se ejecuta el servidor.')
+    else:
+        messages.success(request, f'Se envió de nuevo el correo a {solicitud.email_contacto}.')
+    return redirect('panel:solicitud', pk=pk)

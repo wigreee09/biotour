@@ -7,6 +7,7 @@
   .cuenta-card h1 { font-size: 2rem; margin-bottom: 1.5rem; }
   .cuenta-card form { display: flex; flex-direction: column; }
   .cuenta-card form .boton { align-self: flex-start; min-width: 150px; }
+  .cuenta-ayuda { margin: 1.25rem 0 0; }
   .cuenta-alternativa { margin: 1.5rem 0 0; padding-top: 1rem; border-top: 1px solid var(--linea); }
   @media (max-width: 540px) { .cuenta-card { margin: 1rem auto; padding: 1.4rem; } }
 </style>
@@ -24,6 +25,18 @@
     <input type="hidden" name="next" value="{{ next }}">
     <button type="submit" class="boton">{% translate "Ingresar" %}</button>
   </form>
-  <p class="cuenta-alternativa">{% translate "¿Aún no tienes cuenta?" %} <a href="{% url 'cuentas:registro' %}">{% translate "Regístrate como viajero" %}</a></p>
+  {% if form.falta_confirmar %}
+  <form method="post" action="{% url 'cuentas:reenviar_correo' %}">
+    {% csrf_token %}
+    <input type="hidden" name="email" value="{{ form.username.value|default:'' }}">
+    {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+    <button type="submit" class="boton secundario">{% translate "Enviar de nuevo el correo de confirmación" %}</button>
+  </form>
+  {% endif %}
+  <p class="cuenta-ayuda">
+    <a href="{% url 'cuentas:olvide_clave' %}">{% translate "Olvidé mi contraseña" %}</a> ·
+    <a href="{% url 'cuentas:reenviar_correo' %}{% if next %}?next={{ next|urlencode }}{% endif %}">{% translate "¿No te llegó el correo?" %}</a>
+  </p>
+  <p class="cuenta-alternativa">{% translate "¿Aún no tienes cuenta?" %} <a href="{% url 'cuentas:registro' %}{% if next %}?next={{ next|urlencode }}{% endif %}">{% translate "Regístrate como viajero" %}</a></p>
 </section>
 {% endblock %}

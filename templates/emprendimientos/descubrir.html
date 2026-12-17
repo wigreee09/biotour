@@ -43,6 +43,7 @@
   <form method="get" class="tarjeta" novalidate>
     <label for="{{ form.personas.id_for_label }}">{{ form.personas.label }}</label>{{ form.personas }}
     {% for e in form.personas.errors %}<div class="mensaje error">{{ e }}</div>{% endfor %}
+    <label for="{{ form.tipo.id_for_label }}">{{ form.tipo.label }}</label>{{ form.tipo }}
     <label>{{ form.intereses.label }}</label>
     <div class="opciones">{% for opcion in form.intereses %}<label>{{ opcion.tag }} {{ opcion.choice_label }}</label>{% endfor %}</div>
     {% for e in form.intereses.errors %}<div class="mensaje error">{{ e }}</div>{% endfor %}

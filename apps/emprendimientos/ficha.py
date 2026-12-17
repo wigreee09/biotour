@@ -28,6 +28,7 @@ def obtener_ficha(pk):
         'tramos': [],
         'enlace_reserva': None,
         'modalidades': [],
+        'reservas_en_preparacion': False,
         'enlace_whatsapp': None,
         # Solo las reseñas publicadas por BioTour (T20).
         'resenas': list(emprendimiento.resenas.filter(estado='PUBLICADA').order_by('-fecha_moderacion')[:10]),
@@ -42,6 +43,7 @@ def obtener_ficha(pk):
         elif acepta_reservas(emprendimiento):
             # Cada opción abre el flujo de reserva (React, en /app/) con esa modalidad elegida.
             datos['modalidades'] = list(emprendimiento.modalidades.filter(activo=True).order_by('orden', 'pk'))
+            datos['reservas_en_preparacion'] = not datos['modalidades']
     elif hasattr(emprendimiento, 'informal'):
         datos['enlace_whatsapp'] = emprendimiento.informal.enlace_whatsapp
     return datos

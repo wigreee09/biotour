@@ -9,6 +9,7 @@ from .descubrir import recomendar
 from .ficha import obtener_ficha
 from .forms import FiltroBusquedaForm
 from .forms_descubrir import DescubrirForm
+from .precios import con_precio_y_rango
 
 
 def buscador(request):
@@ -25,7 +26,7 @@ def buscador(request):
                            intereses=[i.nombre for i in filtros.get('intereses', [])])
     return render(request, 'emprendimientos/buscar.html', {
         'form': formulario, 'pagina': pagina, 'total': pagina.paginator.count,
-        'parametros': parametros.urlencode(),
+        'tarjetas': con_precio_y_rango(pagina), 'parametros': parametros.urlencode(),
     })
 
 
@@ -42,6 +43,6 @@ def descubrir(request):
     if request.GET and formulario.is_valid():
         d = formulario.cleaned_data
         recomendaciones = recomendar(list(d['intereses']), comuna=d['comuna'], personas=d['personas'],
-                                     presupuesto_max=d['presupuesto_max'])
+                                     presupuesto_max=d['presupuesto_max'], tipo=d['tipo'])
     return render(request, 'emprendimientos/descubrir.html',
                   {'form': formulario, 'recomendaciones': recomendaciones})

@@ -474,3 +474,271 @@ msgstr "Entrepreneur area"
 
 msgid "Reservar"
 msgstr "Book"
+
+msgid "Provincia del Biobío · Chile"
+msgstr "Biobío Province · Chile"
+
+msgid "Descubre el Biobío con quienes lo viven"
+msgstr "Discover Biobío with the people who live it"
+
+msgid "Destinos, experiencias y emprendimientos locales revisados por BioTour, en un solo lugar."
+msgstr "Destinations, experiences and local businesses reviewed by BioTour, all in one place."
+
+msgid "Buscar en BioTour"
+msgstr "Search BioTour"
+
+msgid "¿Qué quieres hacer?"
+msgstr "What do you want to do?"
+
+msgid "Naturaleza, kayak, cabañas…"
+msgstr "Nature, kayaking, cabins…"
+
+msgid "Presupuesto"
+msgstr "Budget"
+
+msgid "Cualquier presupuesto"
+msgstr "Any budget"
+
+msgid "Hasta $30.000"
+msgstr "Up to $30,000"
+
+msgid "Hasta $50.000"
+msgstr "Up to $50,000"
+
+msgid "Hasta $80.000"
+msgstr "Up to $80,000"
+
+msgid "Hasta $120.000"
+msgstr "Up to $120,000"
+
+msgid "¿Qué te mueve?"
+msgstr "What moves you?"
+
+msgid "Elige lo que te interesa y te mostramos experiencias a tu medida."
+msgstr "Choose what interests you and we will show you experiences made for you."
+
+msgid "Descubrir experiencias"
+msgstr "Discover experiences"
+
+msgid "Elige uno o más intereses"
+msgstr "Choose one or more interests"
+
+msgid "Destinos de la provincia"
+msgstr "Destinations in the province"
+
+msgid "Ver todos"
+msgstr "See all"
+
+msgid "Paisaje de"
+msgstr "Landscape of"
+
+msgid "Emprendimientos locales"
+msgstr "Local businesses"
+
+msgid "Destacado"
+msgstr "Featured"
+
+msgid "evaluaciones"
+msgstr "reviews"
+
+msgid "Nuevo en BioTour"
+msgstr "New on BioTour"
+
+msgid "Desde"
+msgstr "From"
+
+msgid "Precio por confirmar"
+msgstr "Price to be confirmed"
+
+msgid "Ver ficha"
+msgstr "View details"
+
+msgid "Próximos eventos y ferias"
+msgstr "Upcoming events and fairs"
+
+msgid "¿Tienes un emprendimiento turístico?"
+msgstr "Do you run a tourism business?"
+
+msgid ""
+"Postula en minutos, elige tu plan y paga solo si BioTour aprueba tu solicitud. Sin comisión por reserva."
+msgstr ""
+"Apply in minutes, choose your plan and pay only if BioTour approves your application. No booking commission."
+
+msgid "Ver planes y afiliarme"
+msgstr "See plans and join"
+
+msgid "Naturaleza"
+msgstr "Nature"
+
+msgid "Aventura"
+msgstr "Adventure"
+
+msgid "Gastronomía"
+msgstr "Food"
+
+msgid "Cultura local"
+msgstr "Local culture"
+
+msgid "Vida de campo"
+msgstr "Country life"
+
+msgid "Fotografía"
+msgstr "Photography"
+
+msgid "¿Qué buscan?"
+msgstr "What are you looking for?"
+
+msgid "Alojamiento y actividades"
+msgstr "Lodging and activities"
+
+msgid "Actividades y experiencias"
+msgstr "Activities and experiences"
+
+msgid "Inicia sesión y te llevamos de vuelta a la ficha que estabas viendo para reservar."
+msgstr "Sign in and we will take you back to the listing you were viewing so you can book."
+
+msgid "Después de confirmar tu correo e iniciar sesión, volverás a la ficha que estabas viendo."
+msgstr "After confirming your email and signing in, you will return to the listing you were viewing."
+
+msgid "Para reservar necesitas una cuenta de viajero. Es gratis y toma un minuto."
+msgstr "To book you need a traveler account. It is free and takes a minute."
+
+msgid "Iniciar sesión para reservar"
+msgstr "Sign in to book"
+
+msgid "¿No tienes cuenta?"
+msgstr "Don't have an account?"
+
+msgid "Te enviaremos un correo para confirmarla y luego volverás a esta ficha."
+msgstr "We will email you to confirm it and then you will return to this listing."
+
+msgid ""
+"Este emprendimiento está terminando de cargar sus alojamientos y precios para reservar en línea. Vuelve "
+"pronto."
+msgstr "This business is finishing uploading its lodging and prices for online booking. Come back soon."
+
+msgid "Este emprendimiento aún no tiene reservas en línea disponibles. Vuelve pronto."
+msgstr "This business does not have online booking available yet. Come back soon."
+
+msgid "Alojamiento"
+msgstr "Lodging"
+
+msgid "Soy mayor de 18 años y acepto los términos y condiciones y la política de privacidad"
+msgstr "I am over 18 and accept the terms and conditions and the privacy policy"
+
+msgid "Leer los términos y condiciones"
+msgstr "Read the terms and conditions"
+
+msgid "Excelente"
+msgstr "Excellent"
+
+msgid "Muy bueno"
+msgstr "Very good"
+
+msgid "Bueno"
+msgstr "Good"
+
+msgid "Regular"
+msgstr "Fair"
+
+msgid "Deficiente"
+msgstr "Poor"
+
+msgid "por noche"
+msgstr "per night"
+
+msgid "por persona"
+msgstr "per person"
+
+msgid "por persona / noche"
+msgstr "per person / night"
+
+msgid "por grupo"
+msgstr "per group"
+
+msgid "Imagen referencial"
+msgstr "Reference image"
+
+msgid "Paisaje representativo de"
+msgstr "Representative landscape of"
+
+msgid "Video del emprendimiento"
+msgstr "Business video"
+
+msgid "Modo de prueba"
+msgstr "Test mode"
+
+msgid "No pudimos enviar el correo en este momento. Intenta de nuevo en unos minutos."
+msgstr "We couldn't send the email right now. Try again in a few minutes."
+
+msgid "Este sitio no tiene un correo configurado, así que el mensaje no llegará a tu casilla: quedó escrito en la ventana donde se ejecuta el servidor."
+msgstr "This site has no email account set up, so the message won't reach your inbox: it was written in the window where the server is running."
+
+msgid "Confirmar mi correo ahora"
+msgstr "Confirm my email now"
+
+msgid "Tu cuenta quedó creada"
+msgstr "Your account was created"
+
+msgid "Solo falta confirmar tu correo, pero el mensaje no salió."
+msgstr "You only need to confirm your email, but the message wasn't sent."
+
+msgid "Enviar de nuevo"
+msgstr "Send again"
+
+msgid "¿No te llegó el correo?"
+msgstr "Didn't get the email?"
+
+msgid "Escribe tu correo y te enviamos de nuevo lo que tengas pendiente: confirmar tu cuenta, crear tu contraseña o corregir tu solicitud de afiliación."
+msgstr "Enter your email and we'll resend anything you have pending: confirming your account, creating your password or correcting your membership application."
+
+msgid "Ya lo pediste hace poco. Espera un momento antes de intentarlo otra vez."
+msgstr "You asked for it a moment ago. Wait a little before trying again."
+
+msgid "Listo. Si ese correo tiene algo pendiente, el mensaje ya va en camino. Revisa también la carpeta de spam."
+msgstr "Done. If that address has anything pending, the message is on its way. Check your spam folder too."
+
+msgid "Volver a iniciar sesión"
+msgstr "Back to sign in"
+
+msgid "Olvidé mi contraseña"
+msgstr "I forgot my password"
+
+msgid "Escribe el correo de tu cuenta y te enviamos un enlace para elegir una contraseña nueva."
+msgstr "Enter your account email and we'll send you a link to choose a new password."
+
+msgid "Listo. Si ese correo tiene una cuenta, el enlace ya va en camino y vence en 3 días. Revisa también la carpeta de spam."
+msgstr "Done. If that address has an account, the link is on its way and expires in 3 days. Check your spam folder too."
+
+msgid "Enviar enlace"
+msgstr "Send link"
+
+msgid "Enviar de nuevo el correo de confirmación"
+msgstr "Resend the confirmation email"
+
+msgid "Pedir un enlace nuevo"
+msgstr "Request a new link"
+
+msgid "Crea tu contraseña"
+msgstr "Create your password"
+
+msgid "Define una contraseña para entrar a tu cuenta de BioTour."
+msgstr "Set a password to sign in to your BioTour account."
+
+msgid "Elige una contraseña nueva"
+msgstr "Choose a new password"
+
+msgid "Reemplazará a la anterior en todo BioTour."
+msgstr "It will replace the old one across BioTour."
+
+msgid "Guardar contraseña"
+msgstr "Save password"
+
+msgid "Este enlace ya se usó o venció. Puedes pedir otro con tu correo."
+msgstr "This link was already used or has expired. You can request another with your email."
+
+msgid "Contraseña guardada"
+msgstr "Password saved"
+
+msgid "Ya puedes iniciar sesión con tu correo y tu nueva contraseña."
+msgstr "You can now sign in with your email and new password."

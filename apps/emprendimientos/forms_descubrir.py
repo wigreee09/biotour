@@ -4,9 +4,16 @@ from django.utils.translation import gettext_lazy as _
 
 from apps.catalogos.models import Comuna, Interes
 
+from .models import TipoServicio
+
 
 class DescubrirForm(forms.Form):
     personas = forms.IntegerField(label=_('¿Cuántas personas viajan?'), min_value=1, max_value=30, initial=2)
+    tipo = forms.ChoiceField(label=_('¿Qué buscan?'), required=False, choices=[
+        ('', _('Alojamiento y actividades')),
+        (TipoServicio.ALOJAMIENTO, _('Alojamiento')),
+        (TipoServicio.EXPERIENCIA, _('Actividades y experiencias')),
+    ])
     intereses = forms.ModelMultipleChoiceField(label=_('¿Qué les gusta?'), queryset=Interes.objects.all(),
                                                widget=forms.CheckboxSelectMultiple,
                                                error_messages={'required': _('Elige al menos un interés.')})

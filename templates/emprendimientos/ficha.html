@@ -120,16 +120,23 @@
       {% if enlace_reserva %}
         <a class="boton" href="{{ enlace_reserva }}">{% translate "Ver disponibilidad y reservar" %}</a>
       {% elif modalidades %}
+        {% if not user.is_authenticated %}<p>{% translate "Para reservar necesitas una cuenta de viajero. Es gratis y toma un minuto." %}</p>{% endif %}
         <ul class="modalidades">
           {% for m in modalidades %}
             <li>
               <div><strong>{{ m.nombre }}</strong><br><span class="nota">{{ m.precio|clp }} · {{ m.get_tipo_precio_display }}</span></div>
-              <a class="boton" href="/app/emprendimientos/{{ e.pk }}?modalidad={{ m.pk }}" aria-label="{% translate 'Reservar' %}: {{ m.nombre }}">{% translate "Reservar" %}</a>
+              <a class="boton" href="{% if user.is_authenticated %}/app/emprendimientos/{{ e.pk }}?modalidad={{ m.pk }}{% else %}{% url 'cuentas:login' %}?next=/app/emprendimientos/{{ e.pk }}%3Fmodalidad%3D{{ m.pk }}{% endif %}" aria-label="{% translate 'Reservar' %}: {{ m.nombre }}">{% translate "Reservar" %}</a>
             </li>
           {% endfor %}
         </ul>
+        {% if not user.is_authenticated %}
+          <p class="nota">{% translate "¿No tienes cuenta?" %} <a href="{% url 'cuentas:registro' %}?next=/app/emprendimientos/{{ e.pk }}">{% translate "Crea tu cuenta de viajero" %}</a>.
+            {% translate "Te enviaremos un correo para confirmarla y luego volverás a esta ficha." %}</p>
+        {% endif %}
+      {% elif reservas_en_preparacion %}
+        <p class="nota">{% translate "Este emprendimiento está terminando de cargar sus alojamientos y precios para reservar en línea. Vuelve pronto." %}</p>
       {% else %}
-        <p class="nota">{% translate "Las reservas se gestionan en el módulo de Reservas de BioTour." %}</p>
+        <p class="nota">{% translate "Este emprendimiento aún no tiene reservas en línea disponibles. Vuelve pronto." %}</p>
       {% endif %}
       {% if politica %}
         <h3>{% blocktranslate %}Política de cancelación: {{ politica }}{% endblocktranslate %}</h3>

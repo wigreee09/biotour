@@ -10,6 +10,7 @@ urlpatterns = [
     path('solicitudes/', views.solicitudes, name='solicitudes'),
     path('solicitudes/<int:pk>/', views.solicitud_detalle, name='solicitud'),
     path('solicitudes/<int:pk>/resolver/', views.solicitud_resolver, name='solicitud_resolver'),
+    path('solicitudes/<int:pk>/reenviar/', views.solicitud_reenviar, name='solicitud_reenviar'),
     # Lo que proponen los prestadores desde el Espacio Emprendedor.
     path('cambios/', views_cambios.cambios, name='cambios'),
     path('cambios/<int:pk>/resolver/', views_cambios.cambio_resolver, name='cambio_resolver'),

@@ -3,8 +3,22 @@
 {% block titulo %}{% translate "Confirma tu correo" %}{% endblock %}
 {% block contenido %}
 <section class="tarjeta angosta">
-  <h1>{% translate "Revisa tu correo" %}</h1>
-  <p>{% blocktranslate %}Te enviamos un enlace a <strong>{{ email }}</strong> para confirmar tu cuenta. Ábrelo para poder iniciar sesión.{% endblocktranslate %}</p>
-  <p class="nota">{% translate "Si no lo ves, revisa la carpeta de spam o correo no deseado." %}</p>
+  {% if fallo %}
+    <h1>{% translate "Tu cuenta quedó creada" %}</h1>
+    <p>{% translate "Solo falta confirmar tu correo, pero el mensaje no salió." %}</p>
+  {% else %}
+    <h1>{% translate "Revisa tu correo" %}</h1>
+    {% if not modo_prueba %}
+    <p>{% blocktranslate %}Te enviamos un enlace a <strong>{{ email }}</strong> para confirmar tu cuenta. Ábrelo para poder iniciar sesión.{% endblocktranslate %}</p>
+    <p class="nota">{% translate "Si no lo ves, revisa la carpeta de spam o correo no deseado." %}</p>
+    {% endif %}
+  {% endif %}
+  {% include 'cuentas/_aviso_correo.html' %}
+  <form method="post" action="{% url 'cuentas:reenviar_correo' %}">
+    {% csrf_token %}
+    <input type="hidden" name="email" value="{{ email }}">
+    {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+    <button type="submit" class="boton secundario">{% translate "Enviar de nuevo" %}</button>
+  </form>
 </section>
 {% endblock %}

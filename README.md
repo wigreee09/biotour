@@ -121,12 +121,34 @@ La contraseña de todas es el valor de `DEMO_PASSWORD`.
 
 Para crear un administrador propio: `.\venv\Scripts\python.exe manage.py createsuperuser`.
 
+## Correos
+
+Sin configurar nada, BioTour funciona en **modo de prueba**: los correos no salen a internet, quedan escritos en la terminal del servidor. Para poder probar igual:
+
+- El viajero que crea su cuenta ve el botón **Confirmar mi correo ahora**.
+- Al aprobar u observar una solicitud, el panel muestra el enlace que recibiría el emprendedor.
+- El enlace de "Olvidé mi contraseña" solo aparece en la terminal, para que nadie pueda cambiar la clave de otro.
+
+Para enviar correos reales, completar en `.env` (ejemplo con Gmail) y reiniciar el servidor:
+
+```
+EMAIL_BACKEND=django.core.mail.backends.smtp.EmailBackend
+EMAIL_HOST=smtp.gmail.com
+EMAIL_PORT=587
+EMAIL_HOST_USER=tu-cuenta@gmail.com
+EMAIL_HOST_PASSWORD=contraseña de aplicación
+DEFAULT_FROM_EMAIL=BioTour <tu-cuenta@gmail.com>
+```
+
+`EMAIL_HOST_PASSWORD` no es la clave normal de Gmail: es una **contraseña de aplicación** (cuenta de Google, Seguridad, con la verificación en dos pasos activada). Si un correo falla, la operación se guarda igual, el error queda en `logs/biotour.log` y se puede enviar de nuevo desde `/cuenta/reenviar/` o desde el detalle de la solicitud en el panel.
+
 ## Direcciones principales
 
 | Dirección | Contenido |
 |---|---|
 | `/` · `/emprendimientos/` | Portada y buscador |
 | `/cuenta/ingresar/` | Único inicio de sesión |
+| `/cuenta/olvide-clave/` · `/cuenta/reenviar/` | Contraseña olvidada y reenvío de correos |
 | `/app/` | React: viajero y Espacio Emprendedor |
 | `/panel/` | Panel BioTour |
 | `/membresias/mi-membresia/` | Pago del plan |
@@ -191,7 +213,7 @@ En este modo las fotos **necesitan la nube** (`USE_OBJECT_STORAGE=1`): Django no
 .\venv\Scripts\python.exe -m pytest
 ```
 
-Resultado esperado: **293 passed** (184 del Portal, 76 de Reservas y 33 nuevas de la unión y de Mercado Pago). `manage.py test` ejecuta solo las 184 del Portal. Las 26 de React se ejecutan con `npm test` dentro de `frontend`. Prueba de carga: `k6 run pruebas_carga/carga_portal.js`, con el servidor encendido.
+Resultado esperado: **327 passed** (212 del Portal, 76 de Reservas y 39 de la unión, Mercado Pago y presupuesto). `manage.py test` ejecuta solo las 212 del Portal. Las 26 de React se ejecutan con `npm test` dentro de `frontend`. Prueba de carga: `k6 run pruebas_carga/carga_portal.js`, con el servidor encendido.
 
 ## Problemas frecuentes
 
@@ -204,6 +226,7 @@ Resultado esperado: **293 passed** (184 del Portal, 76 de Reservas y 33 nuevas d
 | `Define DEMO_PASSWORD en el .env` | Completar esa variable y repetir el comando |
 | `Falta FERNET_KEY en el .env` | Generarla (paso 6) |
 | `Ya hay datos demo` | Usar `cargar_datos_demo --borrar` |
+| No llega el correo para confirmar la cuenta | Sin correo configurado es normal: ver "Correos" |
 | Las cuentas demo no entran después de importar el `.sql` | Ejecutar `cargar_datos_demo --solo-claves` |
 | `/app/` avisa que falta compilar React | Falta `frontend/dist`: ver "Modificar React" |
 | La página se ve sin estilos en producción | Falta `collectstatic` |

@@ -1,0 +1,10 @@
+{% load i18n %}{# Cómo terminó un envío: falló, quedó en la terminal (modo de prueba) o salió. #}
+{% if fallo %}
+  <div class="mensaje error">{% translate "No pudimos enviar el correo en este momento. Intenta de nuevo en unos minutos." %}</div>
+{% elif modo_prueba %}
+  <div class="mensaje">
+    <strong>{% translate "Modo de prueba" %}.</strong>
+    {% translate "Este sitio no tiene un correo configurado, así que el mensaje no llegará a tu casilla: quedó escrito en la ventana donde se ejecuta el servidor." %}
+    {% if enlace_prueba %}<br><a class="boton" href="{{ enlace_prueba }}">{% translate "Confirmar mi correo ahora" %}</a>{% endif %}
+  </div>
+{% endif %}

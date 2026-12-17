@@ -6,13 +6,12 @@ Gestión de emprendedores por BioTour (CC-13).
 - Reactivar: vuelve a publicarse y la suscripción retoma su estado según sus fechas.
 Cada acción queda registrada (fecha, motivo y administrador) y se avisa por correo al emprendedor.
 """
-from django.conf import settings
 from django.core.exceptions import ValidationError
-from django.core.mail import send_mail
 from django.db import transaction
 from django.template.loader import render_to_string
 from django.utils import timezone
 
+from apps.comun.correo import enviar_al_confirmar
 from apps.emprendimientos.models import EstadoEmprendimiento
 
 from .models import EstadoSuscripcion
@@ -28,8 +27,7 @@ MOTIVOS = [
 
 def _correo(emprendimiento, asunto, plantilla, motivo=None):
     texto = render_to_string(plantilla, {'e': emprendimiento, 'motivo': motivo})
-    destino = emprendimiento.emprendedor.email
-    transaction.on_commit(lambda: send_mail(asunto, texto, settings.DEFAULT_FROM_EMAIL, [destino]))
+    enviar_al_confirmar(asunto, texto, [emprendimiento.emprendedor.email])
 
 
 def _validar_motivo(motivo):

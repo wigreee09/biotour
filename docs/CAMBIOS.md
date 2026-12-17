@@ -61,3 +61,34 @@ No se incluyeron los archivos de Docker, `gunicorn` ni `django-environ` de B, qu
 | `docs/BioTour_Matriz_Campos.csv` | Matriz completa: 223 campos |
 
 No se incorporó de C: cobro proporcional al subir de plan, avisos de vencimiento, BioTour Emprende, pago de reservas con tarjeta ni comprobantes. El motivo está en la matriz, campo por campo.
+
+## 5. Mejoras del 16 de diciembre (desde `MEJORA_FINAL_BioTour_3.py`)
+
+Ese archivo se preparó para otra versión, en la que Reservas es una tabla aparte (`apps/integracion`, `oferta_reservas`). **No se debe ejecutar en este proyecto**: reemplaza archivos completos, quita los botones "Reservar" de las fichas y hace fallar la búsqueda por presupuesto. Sus mejoras se adaptaron a mano a la tabla única de emprendimientos. No hay migraciones ni cambios en los datos.
+
+| Mejora | Archivos | Qué hace |
+|---|---|---|
+| Inicio del prototipo | `templates/portal/inicio.html`, `apps/contenido/servicios.py` | Buscador, "¿Qué te mueve?", destinos, emprendimientos con precio y calificación, eventos y afiliación. Los destacados van primero y la fila se completa con otros publicados |
+| Presupuesto | `apps/emprendimientos/precios.py` (nuevo), `busqueda.py`, `descubrir.py`, `forms.py`, `forms_descubrir.py`, `views.py`, `buscar.html`, `descubrir.html` | Filtra por `precio_desde`. Lo que no tiene precio publicado no se descarta. Los informales nunca muestran precio |
+| "¿Qué buscan?" | `forms_descubrir.py`, `descubrir.py` | Alojamiento o actividades, según el tipo de servicio del emprendimiento |
+| Volver a la ficha | `apps/cuentas/siguiente.py` (nuevo), `views.py`, `verificacion.py`, `ficha.html`, `registro.html`, `login.html`, `correo_verificado.html` | Ficha, crear cuenta, correo, iniciar sesión y vuelta a la misma ficha con la opción elegida. Los destinos externos se ignoran |
+| Términos una sola vez | `apps/cuentas/forms.py`, `registro.html` | El registro declara la mayoría de edad, enlaza los términos y guarda su versión: ya no se piden otra vez al reservar |
+| Ficha sin modalidades | `apps/emprendimientos/ficha.py`, `ficha.html` | Avisa que el emprendedor está terminando de cargar sus precios |
+| Idiomas | `locale/` | Textos nuevos en inglés y portugués |
+| Pruebas | `tests_inicio_prototipo.py`, `tests_volver_a_ficha.py`, `test_presupuesto.py` | 12 pruebas nuevas. No se modificó ninguna existente |
+
+No se aplicó, porque aquí ya estaba resuelto: inicio de sesión único, membresía única, modalidades de ejemplo, fotos del Biobío en la demostración y paleta de colores. Tampoco se reemplazó React compilado.
+
+## 6. Correos, reenvíos y contraseña olvidada (16 de diciembre)
+
+Sin migraciones ni cambios en los datos.
+
+| Cambio | Archivos | Qué hace |
+|---|---|---|
+| Un correo que falla no rompe nada | `apps/comun/correo.py` (nuevo), `afiliacion`, `calidad`, `membresias`, `panel`, `config/settings.py` | Antes, si el servidor de correo fallaba, registrarse o aprobar una solicitud terminaba en error 500. Ahora la operación se guarda, el error queda en el registro y la pantalla avisa. Espera máxima: 10 segundos |
+| Enviar de nuevo | `apps/cuentas/reenvio.py` (nuevo), `views.py`, `reenviar_correo.html`, `login.html`, `registro*.html`, `correo_verificado.html`, `corregir.html` | Confirmación de la cuenta, contraseña del emprendedor aprobado y enlace de corrección. Un envío por minuto y cinco por hora para cada correo |
+| Reenvío desde el panel | `apps/panel/servicios.py`, `views.py`, `urls.py`, `solicitud_detalle.html` | El administrador envía otra vez la respuesta, con un enlace vigente |
+| Olvidé mi contraseña | `apps/cuentas/claves.py` (nuevo), `views.py`, `olvide_clave.html`, `crear_clave.html`, `clave_creada.html`, `correos/clave.txt` | Enlace de un solo uso que vence en 3 días. No revela si el correo tiene cuenta. Usarlo también confirma el correo |
+| Modo de prueba | `_aviso_correo.html`, `solicitud_detalle.html` | Solo con `DJANGO_DEBUG=1` y sin correo configurado: la confirmación del viajero y los enlaces del emprendedor se pueden abrir desde la pantalla |
+| Correo confirmado también en la API | `apps/usuarios/views.py` | `auth/registro/` ya no entrega tokens y `auth/login/` responde 403 (`correo_no_verificado`) al viajero sin confirmar. React no usa esas dos rutas |
+| Idiomas y pruebas | `locale/`, `apps/cuentas/tests_correos.py`, `apps/panel/tests_correo.py`, `test_api_auth.py` | Textos en inglés y portugués. 22 pruebas nuevas y 3 ajustadas a la nueva regla de la API |

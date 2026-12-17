@@ -6,11 +6,13 @@
   {% if valido %}
     <h1>{% translate "¡Correo confirmado!" %}</h1>
     <p>{% translate "Tu cuenta de viajero ya está activa." %}</p>
-    <a class="boton" href="{% url 'cuentas:login' %}">{% translate "Iniciar sesión" %}</a>
+    {% if next %}<p>{% translate "Inicia sesión y te llevamos de vuelta a la ficha que estabas viendo para reservar." %}</p>{% endif %}
+    <a class="boton" href="{% url 'cuentas:login' %}{% if next %}?next={{ next|urlencode }}{% endif %}">{% translate "Iniciar sesión" %}</a>
   {% else %}
     <h1>{% translate "Enlace no válido" %}</h1>
     <p>{% translate "Este enlace ya se usó o venció. Si tu correo ya está confirmado, puedes iniciar sesión." %}</p>
-    <a class="boton" href="{% url 'cuentas:login' %}">{% translate "Ir a iniciar sesión" %}</a>
+    <a class="boton" href="{% url 'cuentas:login' %}{% if next %}?next={{ next|urlencode }}{% endif %}">{% translate "Ir a iniciar sesión" %}</a>
+    <p class="nota"><a href="{% url 'cuentas:reenviar_correo' %}{% if next %}?next={{ next|urlencode }}{% endif %}">{% translate "Pedir un enlace nuevo" %}</a></p>
   {% endif %}
 </section>
 {% endblock %}

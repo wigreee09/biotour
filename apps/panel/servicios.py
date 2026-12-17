@@ -8,18 +8,15 @@ Al aprobar, BioTour decide la modalidad:
 from datetime import timedelta
 
 from django.conf import settings
-from django.contrib.auth.tokens import default_token_generator
 from django.core.exceptions import ValidationError
-from django.core.mail import send_mail
 from django.db import transaction
 from django.template.loader import render_to_string
-from django.urls import reverse
 from django.utils import timezone
-from django.utils.encoding import force_bytes
-from django.utils.http import urlsafe_base64_encode
 
 from apps.afiliacion.models import EnlaceCorreccion, EstadoSolicitud, Modalidad, SituacionTributaria
 from apps.catalogos.models import PoliticaCancelacion
+from apps.comun.correo import enviar, enviar_al_confirmar
+from apps.cuentas.claves import enlace_clave
 from apps.cuentas.models import Rol, Usuario
 from apps.cuentas.validadores import normalizar_rut
 from apps.emprendimientos.models import (SUBTIPO_POR_CATEGORIA, Emprendimiento, EmprendimientoFormal,
@@ -49,9 +46,59 @@ def _verificar_revisable(solicitud):
         raise ValidationError('Esta solicitud ya fue resuelta.')
 
 
-def _correo(asunto, plantilla, destinatario, contexto):
-    texto = render_to_string(plantilla, contexto)
-    transaction.on_commit(lambda: send_mail(asunto, texto, settings.DEFAULT_FROM_EMAIL, [destinatario]))
+def _enlace_correccion(solicitud):
+    """Enlace de corrección vigente de la solicitud, o None si ya se usó."""
+    enlace = solicitud.enlaces.filter(usado=False, desactivado=False).order_by('-pk').first()
+    return settings.SITIO_URL + f'/afiliate/corregir/{enlace.token}/' if enlace else None
+
+
+def tiene_enlace_de_correccion(solicitud):
+    return solicitud.estado == EstadoSolicitud.OBSERVADA and _enlace_correccion(solicitud) is not None
+
+
+def puede_reenviar(solicitud):
+    """Hay un correo con la respuesta de BioTour que se puede enviar otra vez."""
+    if solicitud.estado == EstadoSolicitud.APROBADA:
+        return hasattr(solicitud, 'emprendimiento')
+    return solicitud.estado == EstadoSolicitud.RECHAZADA or tiene_enlace_de_correccion(solicitud)
+
+
+def enlace_pendiente(solicitud):
+    """Lo que el emprendedor necesita abrir para seguir: crear su contraseña o corregir. None si no falta nada."""
+    if solicitud.estado == EstadoSolicitud.APROBADA and hasattr(solicitud, 'emprendimiento'):
+        usuario = solicitud.emprendimiento.emprendedor
+        return None if usuario.has_usable_password() else enlace_clave(usuario)
+    return _enlace_correccion(solicitud) if solicitud.estado == EstadoSolicitud.OBSERVADA else None
+
+
+def _correo_resolucion(solicitud):
+    """Asunto y texto del correo que avisa la respuesta de BioTour, según el estado de la solicitud."""
+    contexto = {'solicitud': solicitud}
+    if solicitud.estado == EstadoSolicitud.APROBADA:
+        asunto, plantilla = 'Tu afiliación a BioTour fue aprobada', 'correos/solicitud_aprobada.txt'
+        emprendimiento = solicitud.emprendimiento
+        contexto.update(emprendimiento=emprendimiento, suscripcion=emprendimiento.suscripcion,
+                        formal=solicitud.modalidad_aprobada == Modalidad.FORMAL,
+                        enlace_clave=enlace_pendiente(solicitud), meses=MESES_PARA_FORMALIZARSE,
+                        enlace_reenvio=settings.SITIO_URL + '/cuenta/reenviar/')
+    elif solicitud.estado == EstadoSolicitud.OBSERVADA:
+        asunto, plantilla = 'Tu solicitud a BioTour necesita correcciones', 'correos/solicitud_observada.txt'
+        contexto.update(campos=[CAMPOS_OBSERVABLES.get(c, c) for c in solicitud.campos_observados],
+                        enlace=enlace_pendiente(solicitud))
+    else:
+        asunto, plantilla = 'Respuesta a tu solicitud de afiliación a BioTour', 'correos/solicitud_rechazada.txt'
+    return asunto, render_to_string(plantilla, contexto)
+
+
+def enviar_correo_resolucion(solicitud):
+    """Envía otra vez la respuesta de BioTour. Devuelve True si el correo salió."""
+    return enviar(*_correo_resolucion(solicitud), [solicitud.email_contacto])
+
+
+def _avisar_resolucion(solicitud):
+    """Envía la respuesta cuando la decisión queda guardada; solicitud.correo_enviado dice si salió."""
+    enviar_al_confirmar(*_correo_resolucion(solicitud), [solicitud.email_contacto],
+                        al_terminar=lambda salio: setattr(solicitud, 'correo_enviado', salio))
 
 
 def _cuenta_emprendedor(solicitud):
@@ -64,12 +111,6 @@ def _cuenta_emprendedor(solicitud):
         usuario.rol = Rol.EMPRENDEDOR
         usuario.save(update_fields=['rol'])
     return usuario
-
-
-def _enlace_crear_clave(usuario):
-    uid = urlsafe_base64_encode(force_bytes(usuario.pk))
-    token = default_token_generator.make_token(usuario)
-    return settings.SITIO_URL + reverse('cuentas:crear_clave', args=[uid, token])
 
 
 @transaction.atomic
@@ -103,7 +144,7 @@ def aprobar_solicitud(solicitud, admin, modalidad, inicio_verificado=False):
             emprendimiento=emprendimiento, whatsapp=solicitud.whatsapp or solicitud.telefono_privado,
             fecha_limite_formalizacion=timezone.localdate() + timedelta(days=30 * MESES_PARA_FORMALIZARSE))
 
-    suscripcion = iniciar_prueba_gratis(emprendimiento, solicitud.plan)
+    iniciar_prueba_gratis(emprendimiento, solicitud.plan)
     # Contacto que verá el viajero con su reserva aceptada (el prestador completa el resto en su espacio).
     PerfilEmprendedor.objects.get_or_create(usuario=usuario, defaults={
         'razon_social': solicitud.nombre_responsable, 'rut': normalizar_rut(solicitud.rut_solicitante),
@@ -116,12 +157,7 @@ def aprobar_solicitud(solicitud, admin, modalidad, inicio_verificado=False):
     solicitud.fecha_resolucion = ahora
     solicitud.save(update_fields=['estado', 'modalidad_aprobada', 'admin_revisor', 'fecha_resolucion'])
 
-    contexto = {'solicitud': solicitud, 'emprendimiento': emprendimiento, 'suscripcion': suscripcion,
-                'formal': modalidad == Modalidad.FORMAL,
-                'enlace_clave': _enlace_crear_clave(usuario) if not usuario.has_usable_password() else None,
-                'meses': MESES_PARA_FORMALIZARSE}
-    _correo('Tu afiliación a BioTour fue aprobada', 'correos/solicitud_aprobada.txt',
-            solicitud.email_contacto, contexto)
+    _avisar_resolucion(solicitud)
     return emprendimiento
 
 
@@ -143,10 +179,7 @@ def observar_solicitud(solicitud, admin, campos, motivo):
     solicitud.admin_revisor = admin
     solicitud.save(update_fields=['estado', 'campos_observados', 'motivo_resolucion', 'admin_revisor'])
 
-    contexto = {'solicitud': solicitud, 'campos': [CAMPOS_OBSERVABLES[c] for c in campos],
-                'enlace': settings.SITIO_URL + f'/afiliate/corregir/{enlace.token}/'}
-    _correo('Tu solicitud a BioTour necesita correcciones', 'correos/solicitud_observada.txt',
-            solicitud.email_contacto, contexto)
+    _avisar_resolucion(solicitud)
     return enlace
 
 
@@ -161,5 +194,4 @@ def rechazar_solicitud(solicitud, admin, motivo):
     solicitud.fecha_resolucion = timezone.now()
     solicitud.save(update_fields=['estado', 'motivo_resolucion', 'admin_revisor', 'fecha_resolucion'])
     solicitud.enlaces.filter(usado=False, desactivado=False).update(desactivado=True)
-    _correo('Respuesta a tu solicitud de afiliación a BioTour', 'correos/solicitud_rechazada.txt',
-            solicitud.email_contacto, {'solicitud': solicitud})
+    _avisar_resolucion(solicitud)

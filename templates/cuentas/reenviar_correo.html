@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block titulo %}{% translate "¿No te llegó el correo?" %}{% endblock %}
+{% block contenido %}
+<section class="tarjeta angosta">
+  <h1>{% translate "¿No te llegó el correo?" %}</h1>
+  <p>{% translate "Escribe tu correo y te enviamos de nuevo lo que tengas pendiente: confirmar tu cuenta, crear tu contraseña o corregir tu solicitud de afiliación." %}</p>
+  {% if espera %}
+    <div class="mensaje error">{% translate "Ya lo pediste hace poco. Espera un momento antes de intentarlo otra vez." %}</div>
+  {% elif enviado %}
+    {% if not fallo and not modo_prueba %}<div class="mensaje success">{% translate "Listo. Si ese correo tiene algo pendiente, el mensaje ya va en camino. Revisa también la carpeta de spam." %}</div>{% endif %}
+    {% include 'cuentas/_aviso_correo.html' %}
+  {% endif %}
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+    <label for="{{ form.email.id_for_label }}">{{ form.email.label }}</label>
+    {{ form.email }}
+    {% for e in form.email.errors %}<div class="mensaje error">{{ e }}</div>{% endfor %}
+    <button type="submit" class="boton">{% translate "Enviar de nuevo" %}</button>
+  </form>
+  <p class="nota" style="margin-top:1rem"><a href="{% url 'cuentas:login' %}{% if next %}?next={{ next|urlencode }}{% endif %}">{% translate "Volver a iniciar sesión" %}</a></p>
+</section>
+{% endblock %}

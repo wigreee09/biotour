@@ -1,5 +1,6 @@
 {% extends 'base.html' %}
-{% block titulo %}Crea tu contraseña{% endblock %}
+{% load i18n %}
+{% block titulo %}{% translate "Crea tu contraseña" %}{% endblock %}
 {% block head %}
 <style>
   .clave-card { max-width: 540px; margin: 3rem auto; padding: 2.25rem 2.5rem; border-radius: 24px; box-shadow: var(--sombra); }
@@ -12,8 +13,13 @@
 {% block contenido %}
 <section class="tarjeta clave-card">
   {% if validlink %}
-    <h1>Crea tu contraseña</h1>
-    <p>Tu afiliación a BioTour fue aprobada. Define una contraseña para entrar a tu panel.</p>
+    {% if primera %}
+    <h1>{% translate "Crea tu contraseña" %}</h1>
+    <p>{% translate "Define una contraseña para entrar a tu cuenta de BioTour." %}</p>
+    {% else %}
+    <h1>{% translate "Elige una contraseña nueva" %}</h1>
+    <p>{% translate "Reemplazará a la anterior en todo BioTour." %}</p>
+    {% endif %}
     <form method="post" novalidate>
       {% csrf_token %}
       {% for campo in form %}
@@ -21,11 +27,12 @@
         {{ campo }}
         {% for e in campo.errors %}<div class="mensaje error">{{ e }}</div>{% endfor %}
       {% endfor %}
-      <button type="submit" class="boton">Guardar contraseña</button>
+      <button type="submit" class="boton">{% translate "Guardar contraseña" %}</button>
     </form>
   {% else %}
-    <h1>Enlace no válido</h1>
-    <p>Este enlace ya se usó o expiró. Escríbenos y te enviaremos uno nuevo.</p>
+    <h1>{% translate "Enlace no válido" %}</h1>
+    <p>{% translate "Este enlace ya se usó o venció. Puedes pedir otro con tu correo." %}</p>
+    <a class="boton" href="{% url 'cuentas:olvide_clave' %}">{% translate "Pedir un enlace nuevo" %}</a>
   {% endif %}
 </section>
 {% endblock %}

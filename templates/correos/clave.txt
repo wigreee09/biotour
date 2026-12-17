@@ -1,0 +1,8 @@
+Hola {{ usuario.nombre }}:
+
+{% if primera %}Crea tu contraseña para entrar a BioTour{% else %}Recibimos una solicitud para cambiar la contraseña de tu cuenta de BioTour. Elige una nueva{% endif %} abriendo este enlace (sirve una sola vez y vence en 3 días):
+{{ enlace }}
+
+Si no lo pediste, puedes ignorar este mensaje: tu cuenta sigue igual.
+
+Equipo BioTour

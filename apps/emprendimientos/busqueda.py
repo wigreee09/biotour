@@ -8,11 +8,12 @@ con varios intereses aparecen los que tienen al menos uno de ellos, ordenados po
 from django.db.models import Count, Q
 
 from .models import EstadoEmprendimiento, Emprendimiento
+from .precios import filtrar_presupuesto
 
 POR_PAGINA = 12
 
 
-def buscar(q='', comuna=None, categoria=None, intereses=None, modalidad=None):
+def buscar(q='', comuna=None, categoria=None, intereses=None, modalidad=None, presupuesto=None):
     resultado = (Emprendimiento.objects.filter(estado=EstadoEmprendimiento.PUBLICADO)
                  .select_related('comuna', 'categoria'))
     if q:
@@ -24,6 +25,7 @@ def buscar(q='', comuna=None, categoria=None, intereses=None, modalidad=None):
         resultado = resultado.filter(categoria=categoria)
     if modalidad:
         resultado = resultado.filter(tipo_formalizacion=modalidad)
+    resultado = filtrar_presupuesto(resultado, presupuesto)
     if intereses:
         resultado = (resultado.filter(intereses__in=intereses)
                      .annotate(coincidencias=Count('intereses', filter=Q(intereses__in=intereses), distinct=True))

@@ -1,4 +1,6 @@
 """Autenticación: CP-04, CP-06, CP-14, CP-15, CP-18, CP-23."""
+import re
+
 import pytest
 from rest_framework.test import APIClient
 
@@ -11,12 +13,18 @@ REGISTRO = {"nombre": "Ana Pérez", "email": "ana@test.cl", "password": CLAVE, "
             "terminos_version": "1.0"}
 
 
-def test_registro_viajero_y_login():
+def test_registro_viajero_confirma_su_correo_y_login(mailoutbox):
     c = APIClient()
     r = c.post("/api/reservas/v1/auth/registro/", REGISTRO, format="json")
     assert r.status_code == 201 and r.data["usuario"]["rol"] == "VIAJERO"
+    assert r.data["requiere_confirmar_correo"] and r.data["correo_enviado"] and "access" not in r.data
     u = Usuario.objects.get(email="ana@test.cl")
     assert u.terminos_version == "1.0" and u.declara_mayor_edad
+    # Igual que en el Portal: sin confirmar el correo no hay acceso.
+    r = c.post("/api/reservas/v1/auth/login/", {"email": "ana@test.cl", "password": CLAVE})
+    assert r.status_code == 403 and r.data["codigo"] == "correo_no_verificado" and "access" not in r.data
+    enlace = re.search(r"/cuenta/verificar/\S+/", mailoutbox[0].body).group(0)
+    assert c.get(enlace).status_code == 200
     r = c.post("/api/reservas/v1/auth/login/", {"email": "ANA@test.cl", "password": CLAVE})
     assert r.status_code == 200 and "access" in r.data
 
@@ -33,7 +41,7 @@ def test_login_incorrecto_mensaje_generico():
 
 
 def test_cp04_bloqueado_con_motivo_y_cp15_sesion_abierta():
-    u = Usuario.objects.create_user("b@test.cl", CLAVE, nombre="B")
+    u = Usuario.objects.create_user("b@test.cl", CLAVE, nombre="B", correo_verificado=True)
     c = APIClient()
     access = c.post("/api/reservas/v1/auth/login/", {"email": "b@test.cl", "password": CLAVE}).data["access"]
     u.bloqueado, u.motivo_bloqueo = True, "Reseñas falsas"
@@ -52,7 +60,7 @@ def test_cp14_throttling_login():
 
 
 def test_cp18_logout_invalida_refresh():
-    Usuario.objects.create_user("l@test.cl", CLAVE, nombre="L")
+    Usuario.objects.create_user("l@test.cl", CLAVE, nombre="L", correo_verificado=True)
     c = APIClient()
     tok = c.post("/api/reservas/v1/auth/login/", {"email": "l@test.cl", "password": CLAVE}).data
     c.credentials(HTTP_AUTHORIZATION=f"Bearer {tok['access']}")

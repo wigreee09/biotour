@@ -14,6 +14,7 @@ from rest_framework_simplejwt.exceptions import TokenError
 from rest_framework_simplejwt.tokens import RefreshToken
 
 from apps.comun.actividad import registrar
+from apps.cuentas.verificacion import enviar_correo_verificacion
 
 from .authentication import CLAIM_SESION, huella_sesion
 from .models import PerfilEmprendedor, Usuario
@@ -42,7 +43,10 @@ class _Publica(APIView):
 
 @extend_schema(tags=["auth"], request=RegistroSerializer)
 class RegistroView(_Publica):
-    """Registro de VIAJERO (mayor de 18, T&C y privacidad obligatorios; CP-23)."""
+    """Registro de VIAJERO (mayor de 18, T&C y privacidad obligatorios; CP-23).
+
+    Igual que en el Portal, primero debe confirmar su correo: por eso no entrega tokens.
+    """
 
     def post(self, request):
         ser = RegistroSerializer(data=request.data)
@@ -51,7 +55,9 @@ class RegistroView(_Publica):
         registrar(usuario, "usuario.registrado", "usuario", usuario.id, ip=_ip(request))
         registrar(usuario, "terminos.aceptados", "usuario", usuario.id,
                   {"tipo": "viajero", "version": usuario.terminos_version}, _ip(request))
-        return Response(_tokens(usuario), status=status.HTTP_201_CREATED)
+        return Response({"usuario": datos_sesion(usuario), "requiere_confirmar_correo": True,
+                         "correo_enviado": enviar_correo_verificacion(usuario)},
+                        status=status.HTTP_201_CREATED)
 
 
 @extend_schema(tags=["auth"], request=LoginSerializer)
@@ -75,6 +81,12 @@ class LoginView(_Publica):
                 "error": "Tu cuenta no está habilitada.",
                 "detalle": {"motivo": [usuario.motivo_bloqueo or "Sin motivo informado."]},
                 "codigo": "cuenta_bloqueada",
+            }, status=status.HTTP_403_FORBIDDEN)
+        if usuario.es_viajero and not usuario.correo_verificado:
+            return Response({
+                "error": "Debes confirmar tu correo antes de ingresar.",
+                "detalle": {"correo": ["Pide el enlace de nuevo en /cuenta/reenviar/."]},
+                "codigo": "correo_no_verificado",
             }, status=status.HTTP_403_FORBIDDEN)
         usuario.ultimo_acceso = timezone.now()
         usuario.save(update_fields=["ultimo_acceso"])

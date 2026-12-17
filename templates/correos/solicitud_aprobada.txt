@@ -8,7 +8,9 @@ Tienes {{ meses }} meses para formalizarte. Cuando obtengas tu inicio de activid
 {% endif %}
 Plan: {{ solicitud.plan }}. Tu prueba gratis dura hasta el {{ suscripcion.fecha_fin_prueba|date:"d-m-Y" }}. No se te cobrará nada antes de esa fecha.
 {% if enlace_clave %}
-Crea tu contraseña para entrar a tu panel:
+Crea tu contraseña para entrar a tu panel (el enlace sirve una sola vez y vence en 3 días):
 {{ enlace_clave }}
+
+Si el enlace venció, pide otro aquí: {{ enlace_reenvio }}
 {% endif %}
 Equipo BioTour

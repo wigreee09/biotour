@@ -477,3 +477,274 @@ msgstr "Espaço do Empreendedor"
 
 msgid "Reservar"
 msgstr "Reservar"
+
+msgid "Provincia del Biobío · Chile"
+msgstr "Província do Biobío · Chile"
+
+msgid "Descubre el Biobío con quienes lo viven"
+msgstr "Descubra o Biobío com quem vive nele"
+
+msgid "Destinos, experiencias y emprendimientos locales revisados por BioTour, en un solo lugar."
+msgstr "Destinos, experiências e empreendimentos locais revisados pela BioTour, em um só lugar."
+
+msgid "Buscar en BioTour"
+msgstr "Buscar na BioTour"
+
+msgid "¿Qué quieres hacer?"
+msgstr "O que você quer fazer?"
+
+msgid "Naturaleza, kayak, cabañas…"
+msgstr "Natureza, caiaque, chalés…"
+
+msgid "Presupuesto"
+msgstr "Orçamento"
+
+msgid "Cualquier presupuesto"
+msgstr "Qualquer orçamento"
+
+msgid "Hasta $30.000"
+msgstr "Até $30.000"
+
+msgid "Hasta $50.000"
+msgstr "Até $50.000"
+
+msgid "Hasta $80.000"
+msgstr "Até $80.000"
+
+msgid "Hasta $120.000"
+msgstr "Até $120.000"
+
+msgid "¿Qué te mueve?"
+msgstr "O que te move?"
+
+msgid "Elige lo que te interesa y te mostramos experiencias a tu medida."
+msgstr "Escolha o que te interessa e mostramos experiências sob medida."
+
+msgid "Descubrir experiencias"
+msgstr "Descobrir experiências"
+
+msgid "Elige uno o más intereses"
+msgstr "Escolha um ou mais interesses"
+
+msgid "Destinos de la provincia"
+msgstr "Destinos da província"
+
+msgid "Ver todos"
+msgstr "Ver todos"
+
+msgid "Paisaje de"
+msgstr "Paisagem de"
+
+msgid "Emprendimientos locales"
+msgstr "Empreendimentos locais"
+
+msgid "Destacado"
+msgstr "Destaque"
+
+msgid "evaluaciones"
+msgstr "avaliações"
+
+msgid "Nuevo en BioTour"
+msgstr "Novo na BioTour"
+
+msgid "Desde"
+msgstr "A partir de"
+
+msgid "Precio por confirmar"
+msgstr "Preço a confirmar"
+
+msgid "Ver ficha"
+msgstr "Ver ficha"
+
+msgid "Próximos eventos y ferias"
+msgstr "Próximos eventos e feiras"
+
+msgid "¿Tienes un emprendimiento turístico?"
+msgstr "Você tem um empreendimento turístico?"
+
+msgid ""
+"Postula en minutos, elige tu plan y paga solo si BioTour aprueba tu solicitud. Sin comisión por reserva."
+msgstr ""
+"Candidate-se em minutos, escolha seu plano e pague só se a BioTour aprovar sua solicitação. Sem comissão por"
+" reserva."
+
+msgid "Ver planes y afiliarme"
+msgstr "Ver planos e me afiliar"
+
+msgid "Naturaleza"
+msgstr "Natureza"
+
+msgid "Aventura"
+msgstr "Aventura"
+
+msgid "Gastronomía"
+msgstr "Gastronomia"
+
+msgid "Cultura local"
+msgstr "Cultura local"
+
+msgid "Vida de campo"
+msgstr "Vida no campo"
+
+msgid "Fotografía"
+msgstr "Fotografia"
+
+msgid "¿Qué buscan?"
+msgstr "O que vocês procuram?"
+
+msgid "Alojamiento y actividades"
+msgstr "Hospedagem e atividades"
+
+msgid "Actividades y experiencias"
+msgstr "Atividades e experiências"
+
+msgid "Inicia sesión y te llevamos de vuelta a la ficha que estabas viendo para reservar."
+msgstr "Entre e levaremos você de volta à ficha que estava vendo para reservar."
+
+msgid "Después de confirmar tu correo e iniciar sesión, volverás a la ficha que estabas viendo."
+msgstr "Depois de confirmar seu e-mail e entrar, você voltará à ficha que estava vendo."
+
+msgid "Para reservar necesitas una cuenta de viajero. Es gratis y toma un minuto."
+msgstr "Para reservar você precisa de uma conta de viajante. É grátis e leva um minuto."
+
+msgid "Iniciar sesión para reservar"
+msgstr "Entrar para reservar"
+
+msgid "¿No tienes cuenta?"
+msgstr "Não tem conta?"
+
+msgid "Te enviaremos un correo para confirmarla y luego volverás a esta ficha."
+msgstr "Enviaremos um e-mail para confirmá-la e depois você voltará a esta ficha."
+
+msgid ""
+"Este emprendimiento está terminando de cargar sus alojamientos y precios para reservar en línea. Vuelve "
+"pronto."
+msgstr ""
+"Este empreendimento está terminando de cadastrar suas hospedagens e preços para reservar online. Volte em "
+"breve."
+
+msgid "Este emprendimiento aún no tiene reservas en línea disponibles. Vuelve pronto."
+msgstr "Este empreendimento ainda não tem reservas online disponíveis. Volte em breve."
+
+msgid "Alojamiento"
+msgstr "Hospedagem"
+
+msgid "Soy mayor de 18 años y acepto los términos y condiciones y la política de privacidad"
+msgstr "Sou maior de 18 anos e aceito os termos e condições e a política de privacidade"
+
+msgid "Leer los términos y condiciones"
+msgstr "Ler os termos e condições"
+
+msgid "Excelente"
+msgstr "Excelente"
+
+msgid "Muy bueno"
+msgstr "Muito bom"
+
+msgid "Bueno"
+msgstr "Bom"
+
+msgid "Regular"
+msgstr "Regular"
+
+msgid "Deficiente"
+msgstr "Ruim"
+
+msgid "por noche"
+msgstr "por noite"
+
+msgid "por persona"
+msgstr "por pessoa"
+
+msgid "por persona / noche"
+msgstr "por pessoa / noite"
+
+msgid "por grupo"
+msgstr "por grupo"
+
+msgid "Imagen referencial"
+msgstr "Imagem ilustrativa"
+
+msgid "Paisaje representativo de"
+msgstr "Paisagem representativa de"
+
+msgid "Video del emprendimiento"
+msgstr "Vídeo do empreendimento"
+
+msgid "Modo de prueba"
+msgstr "Modo de teste"
+
+msgid "No pudimos enviar el correo en este momento. Intenta de nuevo en unos minutos."
+msgstr "Não foi possível enviar o e-mail agora. Tente de novo em alguns minutos."
+
+msgid "Este sitio no tiene un correo configurado, así que el mensaje no llegará a tu casilla: quedó escrito en la ventana donde se ejecuta el servidor."
+msgstr "Este site não tem um e-mail configurado, então a mensagem não chegará à sua caixa de entrada: ela ficou escrita na janela em que o servidor está rodando."
+
+msgid "Confirmar mi correo ahora"
+msgstr "Confirmar meu e-mail agora"
+
+msgid "Tu cuenta quedó creada"
+msgstr "Sua conta foi criada"
+
+msgid "Solo falta confirmar tu correo, pero el mensaje no salió."
+msgstr "Só falta confirmar seu e-mail, mas a mensagem não foi enviada."
+
+msgid "Enviar de nuevo"
+msgstr "Enviar de novo"
+
+msgid "¿No te llegó el correo?"
+msgstr "Não recebeu o e-mail?"
+
+msgid "Escribe tu correo y te enviamos de nuevo lo que tengas pendiente: confirmar tu cuenta, crear tu contraseña o corregir tu solicitud de afiliación."
+msgstr "Digite seu e-mail e enviaremos de novo o que estiver pendente: confirmar sua conta, criar sua senha ou corrigir sua solicitação de afiliação."
+
+msgid "Ya lo pediste hace poco. Espera un momento antes de intentarlo otra vez."
+msgstr "Você pediu há pouco. Espere um momento antes de tentar de novo."
+
+msgid "Listo. Si ese correo tiene algo pendiente, el mensaje ya va en camino. Revisa también la carpeta de spam."
+msgstr "Pronto. Se esse e-mail tiver algo pendente, a mensagem já está a caminho. Confira também a pasta de spam."
+
+msgid "Volver a iniciar sesión"
+msgstr "Voltar para entrar"
+
+msgid "Olvidé mi contraseña"
+msgstr "Esqueci minha senha"
+
+msgid "Escribe el correo de tu cuenta y te enviamos un enlace para elegir una contraseña nueva."
+msgstr "Digite o e-mail da sua conta e enviaremos um link para escolher uma nova senha."
+
+msgid "Listo. Si ese correo tiene una cuenta, el enlace ya va en camino y vence en 3 días. Revisa también la carpeta de spam."
+msgstr "Pronto. Se esse e-mail tiver uma conta, o link já está a caminho e vence em 3 dias. Confira também a pasta de spam."
+
+msgid "Enviar enlace"
+msgstr "Enviar link"
+
+msgid "Enviar de nuevo el correo de confirmación"
+msgstr "Enviar de novo o e-mail de confirmação"
+
+msgid "Pedir un enlace nuevo"
+msgstr "Pedir um novo link"
+
+msgid "Crea tu contraseña"
+msgstr "Crie sua senha"
+
+msgid "Define una contraseña para entrar a tu cuenta de BioTour."
+msgstr "Defina uma senha para entrar na sua conta BioTour."
+
+msgid "Elige una contraseña nueva"
+msgstr "Escolha uma nova senha"
+
+msgid "Reemplazará a la anterior en todo BioTour."
+msgstr "Ela substituirá a anterior em todo o BioTour."
+
+msgid "Guardar contraseña"
+msgstr "Salvar senha"
+
+msgid "Este enlace ya se usó o venció. Puedes pedir otro con tu correo."
+msgstr "Este link já foi usado ou venceu. Você pode pedir outro com seu e-mail."
+
+msgid "Contraseña guardada"
+msgstr "Senha salva"
+
+msgid "Ya puedes iniciar sesión con tu correo y tu nueva contraseña."
+msgstr "Agora você já pode entrar com seu e-mail e sua nova senha."

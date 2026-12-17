@@ -24,6 +24,20 @@
   </dl>
 </div>
 
+{% if puede_reenviar %}
+<div class="tarjeta">
+  <h2>Correo al emprendedor</h2>
+  <p>Si {{ solicitud.nombre_responsable }} no recibió la respuesta en <strong>{{ solicitud.email_contacto }}</strong>, envíala otra vez.{% if falta_abrir %} Todavía no abre el enlace que necesita para seguir.{% endif %}</p>
+  {% if enlace_prueba %}
+  <div class="mensaje"><strong>Modo de prueba.</strong> No hay un correo configurado, así que el mensaje solo quedó en la ventana donde se ejecuta el servidor. Para seguir como el emprendedor, abre este enlace en una ventana de incógnito:<br><a href="{{ enlace_prueba }}" style="overflow-wrap:anywhere">{{ enlace_prueba }}</a></div>
+  {% endif %}
+  <form method="post" action="{% url 'panel:solicitud_reenviar' solicitud.pk %}">
+    {% csrf_token %}
+    <button class="boton secundario" type="submit">Enviar de nuevo el correo</button>
+  </form>
+</div>
+{% endif %}
+
 {% if revisable %}
 <div class="acciones">
   <form method="post" action="{% url 'panel:solicitud_resolver' solicitud.pk %}" class="tarjeta">

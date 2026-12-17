@@ -15,20 +15,26 @@
 <section class="tarjeta cuenta-card">
   <h1>{% translate "Crea tu cuenta de viajero" %}</h1>
   <p>{% translate "Con tu cuenta podrás guardar tus intereses y reservar alojamientos y actividades." %}</p>
+  {% if next %}<div class="mensaje">{% translate "Después de confirmar tu correo e iniciar sesión, volverás a la ficha que estabas viendo." %}</div>{% endif %}
   <form method="post" novalidate>
     {% csrf_token %}
+    {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
     {% for campo in form %}
       {% if campo.name == 'acepta_terminos' %}
         <label class="casilla">{{ campo }} {{ campo.label }}</label>
+        <p class="nota"><a href="/app/terminos/viajeros" target="_blank" rel="noopener">{% translate "Leer los términos y condiciones" %}</a></p>
       {% else %}
         <label for="{{ campo.id_for_label }}">{{ campo.label }}</label>
         {{ campo }}
         {% if campo.help_text %}<small class="nota">{{ campo.help_text }}</small>{% endif %}
       {% endif %}
       {% for e in campo.errors %}<div class="mensaje error">{{ e }}</div>{% endfor %}
+      {% if campo.name == 'email' and cuenta_existente %}
+        <p class="nota"><a href="{% url 'cuentas:reenviar_correo' %}{% if next %}?next={{ next|urlencode }}{% endif %}">{% translate "¿No te llegó el correo?" %}</a> · <a href="{% url 'cuentas:olvide_clave' %}">{% translate "Olvidé mi contraseña" %}</a></p>
+      {% endif %}
     {% endfor %}
     <button type="submit" class="boton">{% translate "Crear cuenta" %}</button>
   </form>
-  <p class="cuenta-alternativa">{% translate "¿Ya tienes cuenta?" %} <a href="{% url 'cuentas:login' %}">{% translate "Inicia sesión" %}</a></p>
+  <p class="cuenta-alternativa">{% translate "¿Ya tienes cuenta?" %} <a href="{% url 'cuentas:login' %}{% if next %}?next={{ next|urlencode }}{% endif %}">{% translate "Inicia sesión" %}</a></p>
 </section>
 {% endblock %}

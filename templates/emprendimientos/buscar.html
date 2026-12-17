@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% load static i18n %}
+{% load static i18n biotour %}
 {% block titulo %}{% translate "Explorar" %}{% endblock %}
 {% block head %}
 <style>
@@ -25,6 +25,7 @@
   .etiqueta.formal { background: var(--bt-verde-suave); color: var(--azul); }
   .etiqueta.informal { background: #f4ecd6; color: #7a5a12; }
   .calificacion { color: var(--bt-terracota); }
+  .ficha-mini .precio { margin: .5rem 0 0; }
   .referencial {
     position: absolute; left: .75rem; bottom: .75rem; padding: .2rem .6rem; border-radius: 999px;
     background: rgba(47, 69, 25, .86); color: #fff; font-size: .75rem; font-weight: 700;
@@ -44,6 +45,7 @@
     <label for="{{ form.q.id_for_label }}">{{ form.q.label }}</label>{{ form.q }}
     <label for="{{ form.comuna.id_for_label }}">{{ form.comuna.label }}</label>{{ form.comuna }}
     <label for="{{ form.categoria.id_for_label }}">{{ form.categoria.label }}</label>{{ form.categoria }}
+    <label for="{{ form.presupuesto.id_for_label }}">{{ form.presupuesto.label }}</label>{{ form.presupuesto }}
     <label>{{ form.intereses.label }}</label>
     <div class="opciones">{% for opcion in form.intereses %}<label>{{ opcion.tag }} {{ opcion.choice_label }}</label>{% endfor %}</div>
     <label class="casilla" style="font-weight:400">{{ form.reserva_en_linea }} {{ form.reserva_en_linea.label }}</label>
@@ -54,7 +56,7 @@
   <section>
     <p class="resumen-busqueda">{% blocktranslate count total=total %}{{ total }} resultado{% plural %}{{ total }} resultados{% endblocktranslate %}</p>
     <div class="resultados">
-      {% for e in pagina %}
+      {% for e in tarjetas %}
         <a class="ficha-mini" href="/emprendimientos/{{ e.pk }}/">
           {% with foto=e.portada %}
             <div class="foto">
@@ -71,7 +73,8 @@
             <h2>{{ e.nombre }}</h2>
             <p class="nota">{{ e.comuna }} · {{ e.categoria }}</p>
             {% if e.es_formal %}<span class="etiqueta formal">{% translate "Reserva en línea" %}</span>{% else %}<span class="etiqueta informal">{% translate "Contacto por WhatsApp" %}</span>{% endif %}
-            {% if e.calificacion_promedio %}<span class="etiqueta calificacion">★ {{ e.calificacion_promedio|floatformat:1 }}</span>{% endif %}
+            {% if e.calificacion_promedio %}<span class="etiqueta calificacion">★ {{ e.calificacion_promedio|floatformat:1 }} {% translate e.rango %}</span>{% endif %}
+            {% if e.precio %}<p class="nota precio">{% translate "Desde" %} <strong>{{ e.precio|clp }}</strong> {% translate e.unidad_precio %}</p>{% endif %}
           </div>
         </a>
       {% empty %}
