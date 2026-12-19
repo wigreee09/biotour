@@ -1,0 +1,50 @@
+# BioTour on Netlify
+#
+# The repository is a Django project (Python + MariaDB) with a React + Vite
+# frontend in frontend/. Netlify builds and hosts the React app. Django
+# (API, login, admin panel) cannot run on Netlify and needs its own server.
+
+[build]
+  base = "frontend"
+  # Vite is configured with base "/static/app/" and the router with basename
+  # "/app" (that is how Django serves it). The build output is laid out the
+  # same way, together with the shared images from the root static/ folder
+  # that the React header uses.
+  command = "npm ci && npm run build && rm -rf _site && mkdir -p _site/static && cp -r dist _site/static/app && cp -r ../static/img _site/static/img"
+  publish = "_site"
+
+[build.environment]
+  # The README targets Node 22; Vite 7 needs Node 20.19+ or 22.12+.
+  NODE_VERSION = "22"
+
+# The site lives under /app/, as in Django.
+[[redirects]]
+  from = "/"
+  to = "/app/"
+  status = 302
+
+# Client-side routes of the React app.
+[[redirects]]
+  from = "/app"
+  to = "/static/app/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/app/*"
+  to = "/static/app/index.html"
+  status = 200
+
+# Once Django is hosted elsewhere, uncomment and set its URL so API calls,
+# login and the admin panel reach it through this site:
+#
+# [[redirects]]
+#   from = "/api/*"
+#   to = "https://YOUR-DJANGO-HOST/api/:splat"
+#   status = 200
+#   force = true
+#
+# [[redirects]]
+#   from = "/panel/*"
+#   to = "https://YOUR-DJANGO-HOST/panel/:splat"
+#   status = 200
+#   force = true
