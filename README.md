@@ -266,4 +266,10 @@ biotour_unificado.sql        Base con datos demo, para phpMyAdmin
 
 ## Equipo del Portal
 
-Joaquín Alonso Erices Godoy (Gestor y Tracker) · Claudio Javier Iturra Corvalán (Coach) · Jonathan Moisés Pérez Romero (Tester) · Cenel Alcide (Programador). Docente: Jonathan Edward Garrido Rebolledo.
+Joaquín Erices Godoy · Claudio Iturra Corvalán · Jonathan Pérez Romero · Cenel Alcide.
+
+# Equipo Paneles Viajeros y Emprendedores
+
+Francisco Grandon - Joaquin Villagrán - Juan Carlos Morales - Paulina Campos.
+
+Docente: Jonathan Edward Garrido Rebolledo.
